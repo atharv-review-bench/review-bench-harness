@@ -1,0 +1,13 @@
+diff --git orders.py orders.py
+index 3ddd300..8ee663a 100644
+--- orders.py
++++ orders.py
+@@ -2,4 +2,7 @@
+ 
+ 
+ def order_total(lines):
+-    return sum(line["price"] * line["quantity"] for line in lines)
++    return sum(
++        line["price"] * line["quantity"] - line.get("discount_percent", 0)
++        for line in lines
++    )

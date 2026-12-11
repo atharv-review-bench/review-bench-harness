@@ -1,0 +1,19 @@
+{
+  "proofline": {
+    "name": "Proofline",
+    "app": "prooflinedev",
+    "plan": "One free month of hosted code review",
+    "model": "GPT 6.2 Sol",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": null,
+    "incomplete_pattern": "review incomplete",
+    "quota_pattern": "no credits|spend limit|review limit",
+    "error_pattern": "review skipped|review stopped",
+    "retry_comment": "@prooflinedev review",
+    "repos": {
+      "test": "atharv-review-bench/run-test",
+      "code": "atharv-review-bench/run-proofline",
+      "snapshot": null
+    }
+  }
+}

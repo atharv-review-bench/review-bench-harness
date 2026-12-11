@@ -41,6 +41,7 @@ Each attempt ends in one of these states:
 | State | Meaning |
 | --- | --- |
 | Completed | The tool shows that it finished: a review, a final comment or a finished check |
+| Incomplete | The tool posted a result but says that part of the review did not finish |
 | Timed out | No sign that it finished within 60 minutes |
 | Quota stop | The tool says a usage or plan limit was reached |
 | Error | The tool reports a failure |
@@ -49,8 +50,12 @@ Each attempt ends in one of these states:
 A completed attempt with no findings is a **quiet review**. An attempt with no
 sign of finishing is never treated as a quiet review.
 
-**Retries:** only an attempt that did not complete can be retried, at most
-twice. The first completed attempt is the one we grade. We never retry because
+An **incomplete** attempt is graded only if it has at least one finding, and the
+result is marked as incomplete. With no findings it gets no case result, because
+we cannot tell a quiet review from an unfinished one.
+
+**Retries:** only an attempt that cannot be graded can be retried, at most
+twice. The first attempt that can be graded is the one we grade. We never retry because
 we did not like the result.
 
 **Repeats:** running a completed case again on purpose is labelled a repeat. It
@@ -80,7 +85,7 @@ reason.
 
 ## Scoring each case
 
-Only completed attempts get a case result:
+Only completed attempts, and incomplete ones with findings, get a case result:
 
 | Cases | Result | When |
 | --- | --- | --- |
