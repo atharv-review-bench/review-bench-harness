@@ -1,0 +1,29 @@
+{
+  "id": "proofline-04-snapshot-1",
+  "reviewer": "proofline",
+  "case": "04",
+  "round": "snapshot",
+  "number": 1,
+  "repo": "atharv-review-bench/run-proofline-snapshot",
+  "pr": 1,
+  "url": "https://github.com/atharv-review-bench/run-proofline-snapshot/pull/1",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "420baea889887b127f1c87d99f728e40f7664996",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T09:12:02Z",
+  "window_ends_at": "2026-12-12T09:22:02+00:00",
+  "harness_commit": "f79aa44f9f2d58dddb6d34423f666a82f5ce8108",
+  "plan": "One free month of hosted code review",
+  "model": "GPT 6.2 Sol",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T09:22:19.268211+00:00",
+  "items": [
+    {
+      "kind": "check_runs",
+      "id": 150575184295,
+      "edited_after_window": false
+    }
+  ]
+}
