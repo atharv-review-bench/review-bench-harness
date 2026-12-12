@@ -85,7 +85,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.state(check("Proofline is reviewing this change", None)), ("timed out", False))
 
     def test_finishing_after_the_window_is_a_timeout(self):
-        self.assertEqual(self.state(check("Proofline review finished: no new findings", 61)), ("timed out", False))
+        self.assertEqual(self.state(check("Proofline review finished: no new findings", 11)), ("timed out", False))
 
     def test_incomplete_review_needs_a_finding_to_be_graded(self):
         self.assertEqual(self.state(check("Proofline review incomplete", 10)), ("incomplete", False))
@@ -95,7 +95,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(result, ("incomplete", True))
 
     def test_only_the_reviewers_comments_inside_the_window_count(self):
-        comments = [comment(5), comment(6, edited=90), comment(7, user={"login": "someone"}), comment(61)]
+        comments = [comment(5), comment(6, edited=30), comment(7, user={"login": "someone"}), comment(11)]
         github = FakeGitHub([check("Proofline review finished: 2 findings in this run", 10)], comments)
         items = self.call(github, run.open_case, run.save_case)[0]["items"]
         self.assertEqual([(i["id"], i["edited_after_window"]) for i in items if i["kind"] == "review_comments"],
@@ -114,7 +114,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(len(github.posts), 1)
 
     def test_nothing_is_saved_before_the_window_ends(self):
-        self.assertEqual(self.call(FakeGitHub(opened=90), run.open_case, run.save_case)[0]["state"], "waiting")
+        self.assertEqual(self.call(FakeGitHub(opened=115), run.open_case, run.save_case)[0]["state"], "waiting")
 
     def test_a_saved_review_is_never_overwritten(self):
         self.call(FakeGitHub([check("Proofline review finished: no new findings", 10)]), run.open_case, run.save_case)

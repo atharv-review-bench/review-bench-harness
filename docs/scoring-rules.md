@@ -31,7 +31,7 @@ An attempt is one reviewer, on one case, in one round, at one head commit. It
 gets an ID such as `proofline-04-code-1`. The last number is the attempt number.
 
 - **Start:** the time the PR is opened, or the time of the retry request.
-- **Window:** 60 minutes.
+- **Window:** 10 minutes.
 - **Graded text:** everything the reviewer has posted on the PR, as it reads at
   the end of the window. Later comments and edits are not graded.
 - **Repeated webhooks:** they do not create a new attempt.
@@ -42,7 +42,7 @@ Each attempt ends in one of these states:
 | --- | --- |
 | Completed | The tool shows that it finished: a review, a final comment or a finished check |
 | Incomplete | The tool posted a result but says that part of the review did not finish |
-| Timed out | No sign that it finished within 60 minutes |
+| Timed out | No sign that it finished within 10 minutes |
 | Quota stop | The tool says a usage or plan limit was reached |
 | Error | The tool reports a failure |
 | Not attempted | The case was never started for this reviewer |

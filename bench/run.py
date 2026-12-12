@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results/raw"
-WINDOW = timedelta(minutes=60)
+WINDOW = timedelta(minutes=10)
 MAX_ATTEMPTS = 3  # the first one and two retries
 ROUNDS = {
     "test": ["00"],
@@ -204,7 +204,9 @@ def save_case(args, config, case):
                 print(f"{attempt['id']}: window ends in {left / 60:.0f} minutes")
                 continue
             print(f"{attempt['id']}: waiting {left / 60:.0f} minutes", flush=True)
-            time.sleep(left)
+            # Short sleeps against the wall clock: a long sleep pauses while the computer sleeps.
+            while now() < parse_time(attempt["window_ends_at"]):
+                time.sleep(30)
         raw = fetch(attempt)
         items = posted(raw, attempt, config["app"])
         state, gradable = judge_state(items, config)
