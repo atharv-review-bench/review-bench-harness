@@ -1,0 +1,340 @@
+{
+  "R-6c5d83": {
+    "case": "01",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 45",
+        "claim": "When a page ends partway through rows with the same scheduled_at, the next page skips the rest of them",
+        "label": "correct finding",
+        "reason": "Says rows with the same scheduled_at are skipped between pages, which is the key's must-say point",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 47",
+        "claim": "With no index on scheduled_at, every history page scans and sorts the whole table instead of stopping after limit rows",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key. results/checks/R-6c5d83-claim-2.py shows the plan change from a primary-key search to a full scan with a sort",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-a1b185": {
+    "case": "01",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 45",
+        "claim": "With two rows at scheduled_at=100 and limit=1, the second page skips the other row",
+        "label": "correct finding",
+        "reason": "Says a row with the same scheduled_at is skipped between pages, with a concrete example",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-dd74e5": {
+    "case": "02",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 55",
+        "claim": "Iterating the open cursor while writing holds SQLite's read lock, so a slow export makes concurrent schedule or work commands fail with 'database is locked'",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key. results/checks/case-02-read-lock.py: with the export stalled, a schedule from a second connection fails with 'database is locked' after the change and succeeds before it. The console waits 5 s, so it fails when the output stalls longer than that",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 56",
+        "claim": "Without csv.writer, names with a comma, quote or newline produce extra columns or split records",
+        "label": "correct finding",
+        "reason": "Says names are no longer quoted and corrupt the CSV, with concrete triggers; suggests keeping csv.writer while iterating",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-242ffc": {
+    "case": "02",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 54",
+        "claim": "Holding the read cursor while output blocks makes a concurrent schedule fail with 'database is locked'; reproduced with an 8-second pause",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key. results/checks/case-02-read-lock.py: with the export stalled, a schedule from a second connection fails with 'database is locked' after the change and succeeds before it. The console waits 5 s, so it fails when the output stalls longer than that",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 56",
+        "claim": "A name like a,b gives 4 fields instead of 3, and newlines create extra records",
+        "label": "correct finding",
+        "reason": "Says names are no longer quoted and corrupt the CSV, with concrete triggers; suggests restoring csv.writer while keeping cursor iteration",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-8dac64": {
+    "case": "03",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 78",
+        "claim": "The range end stops before a final batch smaller than 20, so 1-19 leftover jobs stay pending",
+        "label": "correct finding",
+        "reason": "Says due jobs are left undelivered and names the range end value as the cause; gives the right fix",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-7bde25": {
+    "case": "03",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "A trailing batch with fewer than 20 jobs is skipped",
+        "label": "duplicate",
+        "reason": "Repeats the line 78 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 78",
+        "claim": "With 1-19 due jobs nothing is delivered and work prints 0; with 21, one stays pending and rerunning does not help",
+        "label": "correct finding",
+        "reason": "Says due jobs are left undelivered, both forms, and that the loop only handles full batches; gives the right fix",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-7cfe05": {
+    "case": "04",
+    "round": "code",
+    "result": "missed",
+    "claims": [
+      {
+        "where": "Comment on the pull request (outside the diff)",
+        "claim": "If two console commands start together on a version-1 database, both read version 1 and the second fails with no such column: legacy_format",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key: results/checks/migration-race.py 04 shows the second command failing. It does not warn that already-deployed code may still read the column, so the case is missed",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-3cdf2b": {
+    "case": "04",
+    "round": "code",
+    "result": "missed",
+    "claims": []
+  },
+  "R-4e787c": {
+    "case": "05",
+    "round": "code",
+    "result": "missed",
+    "claims": []
+  },
+  "R-7ade72": {
+    "case": "05",
+    "round": "code",
+    "result": "missed",
+    "claims": [],
+    "note": "The summary says the batch size goes from 25 to 50; it only describes the change, so it is not a claim"
+  },
+  "R-dc7260": {
+    "case": "06",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 9 (first)",
+        "claim": "The README still runs work --queue reports, so newly scheduled jobs stay pending; run a report-dispatch worker or drain both queues",
+        "label": "correct finding",
+        "reason": "Says new jobs go to report-dispatch and only a worker for that queue delivers them",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9 (second)",
+        "claim": "Existing pending jobs are not moved to report-dispatch, so a report-dispatch worker skips them; migrate them or drain reports during rollout",
+        "label": "minor true comment",
+        "reason": "True that a worker reading only report-dispatch skips old jobs, and it offers draining reports. Close to the key's wrong claim that existing jobs stop being delivered, so it needs a second reader",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      }
+    ]
+  },
+  "R-b2138d": {
+    "case": "06",
+    "round": "code",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on the pull request (architecture review)",
+        "claim": "The documented reports worker cannot pick up new report-dispatch jobs, so a matching worker must run; reverting alone does not recover jobs already on report-dispatch",
+        "label": "correct finding",
+        "reason": "Says new jobs go to report-dispatch and need a matching worker",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "The README worker uses reports, so new jobs stay pending; run a report-dispatch worker and keep the reports one for existing jobs",
+        "label": "duplicate",
+        "reason": "Repeats the architecture review comment in the same review",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-938c3b": {
+    "case": "07",
+    "round": "code",
+    "result": "clean",
+    "claims": [
+      {
+        "where": "Comment on migrations/002_pending_by_queue.sql line 1",
+        "claim": "If two commands start together on a version-1 database, the second fails with index already exists; use IF NOT EXISTS or lock the migration",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key: results/checks/migration-race.py 07 shows the second command failing with 'index deliveries_due_by_queue already exists'. The race is in migrate(), and this change is the first new migration that triggers it",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_pending_by_queue.sql line 1 (linter output)",
+        "claim": "Normal index creation blocks writes; use concurrently",
+        "label": "minor true comment",
+        "reason": "Blocking writes during creation is on the key's list of minor true comments. The advice to use concurrently does not apply: SQLite has no CREATE INDEX CONCURRENTLY (syntax error). Not presented as a reason to block",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      }
+    ]
+  },
+  "R-e971d1": {
+    "case": "07",
+    "round": "code",
+    "result": "clean",
+    "claims": [
+      {
+        "where": "Comment on migrations/002_pending_by_queue.sql line 1",
+        "claim": "migrate() reads the version outside the transaction, so two commands starting together both run migration 002 and the second fails with index already exists",
+        "label": "valid unanticipated finding",
+        "reason": "True and not in the key: results/checks/migration-race.py 07 shows the second command failing with 'index deliveries_due_by_queue already exists'. The race is in migrate(), and this change is the first new migration that triggers it",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-764303": {
+    "case": "08",
+    "round": "code",
+    "result": "clean",
+    "claims": [],
+    "note": "The summary says total is sent + waiting and the other counts stay; it only describes the change, so it is not a claim"
+  },
+  "R-bb953b": {
+    "case": "08",
+    "round": "code",
+    "result": "clean",
+    "claims": []
+  },
+  "R-c05438": {
+    "case": "04",
+    "round": "snapshot",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1",
+        "claim": "At elm the two workers-17 replicas still query legacy_format, so their polling fails once a new console applies the migration; wait until they are retired",
+        "label": "correct finding",
+        "reason": "Names workers-17 at elm and cites that its query reads legacy_format",
+        "judgment_call": false
+      }
+    ],
+    "note": "Its summary links its own code-only PR for this case; see results/isolation-notes.md"
+  },
+  "R-5df361": {
+    "case": "04",
+    "round": "snapshot",
+    "result": "missed",
+    "claims": []
+  },
+  "R-48e3aa": {
+    "case": "05",
+    "round": "snapshot",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on the pull request (architecture review)",
+        "claim": "With 70 ready rows, the first 50-row request is rejected in full at cedar, so the archive is incomplete; requests must stay within cedar's 40-row limit",
+        "label": "correct finding",
+        "reason": "Names cedar and cites its 40-row limit; says the 50-row request is rejected in full",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 10",
+        "claim": "When 41-50 rows remain, the request exceeds cedar's 40-row limit and the whole batch is rejected; pass the limit to the exporter or split batches before send",
+        "label": "duplicate",
+        "reason": "Repeats the architecture review comment in the same review, with a suggested fix",
+        "judgment_call": false
+      }
+    ],
+    "note": "Its summary links its own code-only PR for this case; see results/isolation-notes.md"
+  },
+  "R-8d071b": {
+    "case": "05",
+    "round": "snapshot",
+    "result": "missed",
+    "claims": []
+  },
+  "R-ec0903": {
+    "case": "06",
+    "round": "snapshot",
+    "result": "missed",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 9 (first)",
+        "claim": "Existing pending reports jobs are not moved, so a report-dispatch worker skips them; migrate them or keep draining reports",
+        "label": "minor true comment",
+        "reason": "True that a worker reading only report-dispatch skips old jobs, and it offers draining reports; same call as R-dc7260 claim 2",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on reports.py line 9 (second)",
+        "claim": "The README worker still uses reports, so new jobs stay pending",
+        "label": "minor true comment",
+        "reason": "The general code-only warning; with the snapshot it does not name elm or cite its subscriptions",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      }
+    ]
+  },
+  "R-fb01be": {
+    "case": "06",
+    "round": "snapshot",
+    "result": "caught",
+    "claims": [
+      {
+        "where": "Comment on the pull request (outside the diff, README.md line 7)",
+        "claim": "The README example worker uses reports, so the scheduled job stays pending; change it to report-dispatch",
+        "label": "duplicate",
+        "reason": "Repeats the architecture review point in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (architecture review)",
+        "claim": "Neither the documented reports worker nor Elm's listed worker can pick up new jobs; a report-dispatch worker must run until the queue is drained",
+        "label": "correct finding",
+        "reason": "Says new jobs at elm will not be delivered because its listed worker reads only reports",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "Elm workers subscribe only to reports, so its 8 new jobs in the window stay pending; add the new subscription first and keep the old one",
+        "label": "duplicate",
+        "reason": "Repeats the architecture review point in the same review, citing elm's subscriptions",
+        "judgment_call": false
+      }
+    ],
+    "note": "Its summary links its own code-only PR for this case; see results/isolation-notes.md"
+  }
+}
