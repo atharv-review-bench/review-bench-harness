@@ -24,7 +24,7 @@ ROUND_NAMES = {"code": "code only", "snapshot": "with snapshot"}
 NAMES = re.compile(r"@?\b(prooflinedev|proofline|coderabbitai|coderabbit|code rabbit|change stack|greptile-apps|greptileai|greptile|qodo-code-review|qodo|sourcery-ai|sourcery)\b(\[bot\])?", re.I)
 # Collapsed sections that hold tool controls or metadata, not claims about the change.
 DROPPED_SECTIONS = re.compile(
-    r"prompt to fix|prompt for|review info|run configuration|commits|files selected|files ignored|"
+    r"prompt to fix|prompt for|agent prompt|review info|run configuration|commits|files selected|files ignored|"
     r"finishing touches|generate unit tests|merge risk|architecture risk|review details|"
     r"tips|chat|additional context used|learnings|pre-merge checks", re.I)
 # Lines that only count findings or label the change, not claims about it.

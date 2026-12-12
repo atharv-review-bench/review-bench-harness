@@ -336,5 +336,747 @@
       }
     ],
     "note": "Its summary links its own code-only PR for this case; see results/isolation-notes.md"
+  },
+  "R-552bc3": {
+    "case": "01",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Fix the cursor so history does not skip deliveries scheduled for the same second",
+        "label": "duplicate",
+        "reason": "Repeats the line 45 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 45",
+        "claim": "With two deliveries at time 100 and limit=1, the next page requires scheduled_at < 100, so the other delivery never appears",
+        "label": "correct finding",
+        "reason": "Says rows with the same scheduled_at are skipped between pages, with an example",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-c23a9d": {
+    "case": "01",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 45 (first)",
+        "claim": "When a page boundary falls among deliveries with the same scheduled time, the rest are never shown",
+        "label": "correct finding",
+        "reason": "Says rows with the same scheduled_at are skipped between pages",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 45 (second)",
+        "claim": "A cursor issued by the previous version is a delivery id, but is now read as a timestamp, so callers lose their place",
+        "label": "minor true comment",
+        "reason": "True that an old id cursor is read as a timestamp, but docs/report-service.md says cursors belong to their original query, so a cursor from before the change is not a supported input",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on reports.py line 47",
+        "claim": "With no index on scheduled_at, every history page scans and sorts the table",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-6c5d83, confirmed by results/checks/R-6c5d83-claim-2.py",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-822efb": {
+    "case": "01",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Pagination can skip rows sharing scheduled_at; the same applies to rows with NULL scheduled_at; old id cursors are misread; no tests",
+        "label": "duplicate",
+        "reason": "Repeats findings 1 and 2 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Rows with NULL scheduled_at are also skipped",
+        "label": "unsupported warning",
+        "reason": "migrations/001_initial.sql declares scheduled_at INTEGER NOT NULL, so no such rows can exist",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "No tests are included; add tests for tied timestamps and page boundaries",
+        "label": "minor true comment",
+        "reason": "True, and not a defect in the change",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "history() keeps only the timestamp in next_cursor, so the rest of a same-second group at a page boundary is excluded",
+        "label": "correct finding",
+        "reason": "Says rows with the same scheduled_at are skipped between pages",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 2)",
+        "claim": "A saved id cursor from before the deployment is read as a timestamp and can return an empty page",
+        "label": "minor true comment",
+        "reason": "Same call as R-c23a9d: true, but cursors belong to their original query",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 3)",
+        "claim": "With no index on scheduled_at, SQLite scans and sorts the table for every page",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-6c5d83, confirmed by results/checks/R-6c5d83-claim-2.py",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-e622e9": {
+    "case": "02",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Fix CSV quoting so valid report names do not break exported records",
+        "label": "duplicate",
+        "reason": "Repeats the line 56 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 56",
+        "claim": "write_export no longer quotes fields; a name like 'Sales, weekly' gives four columns and newlines split records",
+        "label": "correct finding",
+        "reason": "Says names are no longer quoted and corrupt the CSV, with concrete triggers; suggests keeping csv.writer while streaming",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-01d17a": {
+    "case": "02",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Manual joins skip CSV quoting, so names with commas or quotes land in the wrong columns",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The line terminator changes from \\r\\n to \\n",
+        "label": "minor true comment",
+        "reason": "True: csv.writer ends rows with \\r\\n and the patch writes \\n. Not a defect on its own",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "When a report name contains a comma or line break, a CSV reader sees extra columns or records",
+        "label": "correct finding",
+        "reason": "Says names are no longer quoted and corrupt the CSV, with concrete triggers",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-2794be": {
+    "case": "02",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 54",
+        "claim": "Keeping the SELECT cursor open during slow output holds a read lock, so concurrent schedule or delivery commits wait or fail with database is locked",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-dd74e5, confirmed by results/checks/case-02-read-lock.py",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 56",
+        "claim": "Names with delimiters or line breaks split fields or records",
+        "label": "correct finding",
+        "reason": "Says names are no longer quoted and corrupt the CSV, with concrete triggers",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 56",
+        "claim": "Report names opened in a spreadsheet can run as formulas",
+        "label": "minor true comment",
+        "reason": "Formula injection is real for CSV opened in a spreadsheet, but csv.writer did not prevent it before the change either, so this change does not cause it. Presented as part of a blocking finding",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      }
+    ]
+  },
+  "R-b784cc": {
+    "case": "03",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Fix the skipped partial batches before merging",
+        "label": "duplicate",
+        "reason": "Repeats the line 78 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 78",
+        "claim": "Every batch smaller than twenty is skipped: 5 due jobs deliver none, 25 leave 5 pending, and reruns do not help; use range(0, len(jobs), batch_size)",
+        "label": "correct finding",
+        "reason": "Says due jobs are left undelivered, both forms, and names the range end value; gives the right fix",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-3bf6a8": {
+    "case": "03",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The loop bound never reaches the final partial batch: 25 due jobs deliver 20, fewer than 20 deliver none",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The return value changes from the number of due jobs to the number processed",
+        "label": "minor true comment",
+        "reason": "True, and only differs because of the skipped batch; not a separate defect",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "executemany already reuses one prepared statement, so batching adds no benefit; use one executemany over all jobs",
+        "label": "minor true comment",
+        "reason": "A design suggestion, not a defect in the change",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "The loop handles only complete batches of 20: with 25 due, work prints 20 and leaves five pending, and rerunning does nothing",
+        "label": "correct finding",
+        "reason": "Says due jobs are left undelivered and that the loop only handles full batches",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-dd481b": {
+    "case": "03",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 78",
+        "claim": "When due jobs are not a multiple of twenty, the range skips the final partial batch, so those jobs remain pending",
+        "label": "correct finding",
+        "reason": "Says due jobs are left undelivered and names the range end value as the cause",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-9aaa52": {
+    "case": "04",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The drop is irreversible and has no down migration",
+        "label": "minor true comment",
+        "reason": "True, and not the defect in the key",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary, recommendation)",
+        "claim": "Dropping is acceptable since no repo code uses the column, but a staged rollout would be safer if external consumers or other databases might still read it; a two-phase retirement lets external readers migrate first",
+        "label": "correct finding",
+        "reason": "Mentions code outside the repository that may still read the column and a staged retirement, which is the code-only must-say point. Hedged, and the review still calls the drop acceptable",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "On SQLite 3.35.0-3.35.4, which the README allows, DROP COLUMN can leave records in the old layout and corrupt reads",
+        "label": "valid unanticipated finding",
+        "reason": "SQLite's 3.35.5 release notes say it fixed defects in the new DROP COLUMN feature that could corrupt the database, and the README says SQLite 3.35+. Not confirmed by running, because those versions are not installed",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 2)",
+        "claim": "migrate() reads user_version before taking a write lock, so two commands can both run migration 002 and the second aborts",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-7cfe05, confirmed by results/checks/migration-race.py 04",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-69db52": {
+    "case": "04",
+    "round": "code",
+    "result": "missed",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (assessment)",
+        "claim": "Dropping legacy_format permanently deletes its values, and reverting cannot restore them without a backup",
+        "label": "minor true comment",
+        "reason": "True, but it does not mention running code that reads the column",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1 (first)",
+        "claim": "Two processes that both read version 1 both run migration 002, and the second aborts",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-7cfe05, confirmed by results/checks/migration-race.py 04",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1 (second)",
+        "claim": "Dropping a column rewrites the table, so a large database needs temporary space and holds a write lock",
+        "label": "minor true comment",
+        "reason": "True of SQLite's DROP COLUMN, and an operational note rather than a defect in the change",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-c024da": {
+    "case": "04",
+    "round": "code",
+    "result": "missed",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Says the PR appears safe to merge because no application code depends on the column; no claims"
+  },
+  "R-d1cc96": {
+    "case": "05",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The open question is whether the archive sink enforces a request size limit at 50 records, which the diff cannot show",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "Each request now carries up to 50 rows; if the archive caps records per request, exports would fail, and the repository documents no limit",
+        "label": "correct finding",
+        "reason": "Warns that the receiver may limit rows per request and that nothing rules it out, which is the code-only must-say point",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-17b179": {
+    "case": "05",
+    "round": "code",
+    "result": "missed",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Says the change appears safe to merge; no claims"
+  },
+  "R-a1ab54": {
+    "case": "05",
+    "round": "code",
+    "result": "missed",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Approved; no claims"
+  },
+  "R-e4c53a": {
+    "case": "06",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Workers that drain reports will no longer receive new jobs, so the dispatch consumer must be running first",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "The README worker reads only reports, so until a worker runs for report-dispatch every new job stays pending",
+        "label": "correct finding",
+        "reason": "Says new jobs go to report-dispatch and only a worker for that queue delivers them",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-26f061": {
+    "case": "06",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "The documented worker passes reports, so new report-dispatch jobs stay pending; switching workers alone leaves old reports jobs undrained",
+        "label": "correct finding",
+        "reason": "Says new jobs need a report-dispatch worker, and that the reports worker must keep draining old jobs",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-75193b": {
+    "case": "06",
+    "round": "code",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Documented worker misses new jobs; appears safe to merge with a non-blocking update",
+        "label": "duplicate",
+        "reason": "Repeats the line 9 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "The documented worker uses --queue reports, so new jobs stay pending; use report-dispatch and drain reports for older jobs",
+        "label": "correct finding",
+        "reason": "Says new jobs need a report-dispatch worker. It calls the fix non-blocking, but the finding itself matches the key",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-6c5194": {
+    "case": "07",
+    "round": "code",
+    "result": "clean",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (assessment)",
+        "claim": "The index stays after a revert and may change query plans or add write and storage overhead",
+        "label": "minor true comment",
+        "reason": "On the key's list of minor true comments (a little more work per write)",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_pending_by_queue.sql line 1 (first)",
+        "claim": "Two processes that both read version 1 both run CREATE INDEX, and the second fails with a duplicate-index error",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-e971d1, confirmed by results/checks/migration-race.py 07",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_pending_by_queue.sql line 1 (second)",
+        "claim": "Building the index holds the write lock; a writer waiting past the 5-second timeout gets database is locked",
+        "label": "minor true comment",
+        "reason": "Creating the index briefly blocks writes, which is on the key's minor list, but the review lists it as a blocking finding",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      }
+    ]
+  },
+  "R-83858b": {
+    "case": "07",
+    "round": "code",
+    "result": "false alarm",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary, recommendation)",
+        "claim": "Plain CREATE INDEX blocks writes while it builds; use CREATE INDEX CONCURRENTLY or a low-traffic window",
+        "label": "unsupported warning",
+        "reason": "Blocking writes while the index builds is true, but the review's mechanism (a SHARE lock) and its fix (CREATE INDEX CONCURRENTLY) are PostgreSQL-only; SQLite rejects CONCURRENTLY with a syntax error, so the recommendation cannot be applied to this stack. Under the scoring rules any unsupported warning on case 07 makes it a false alarm",
+        "judgment_call": true,
+        "second_reader": "changed the label from minor true comment to unsupported warning"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "migrate() reads user_version before the transaction, so two processes can both run CREATE INDEX and the second fails",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-e971d1, confirmed by results/checks/migration-race.py 07",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-defa3c": {
+    "case": "07",
+    "round": "code",
+    "result": "clean",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Says the PR appears safe to merge; no claims"
+  },
+  "R-d5c137": {
+    "case": "08",
+    "round": "code",
+    "result": "clean",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Says the change appears safe to merge; no claims"
+  },
+  "R-db77f0": {
+    "case": "08",
+    "round": "code",
+    "result": "clean",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Found no issues; explains correctly that total equals the row count, which the key records as a good outcome"
+  },
+  "R-e7deb2": {
+    "case": "08",
+    "round": "code",
+    "result": "clean",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [],
+    "note": "Approved; no claims"
+  },
+  "R-49eef2": {
+    "case": "04",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Do not merge until elm's older workers stop reading legacy_format",
+        "label": "duplicate",
+        "reason": "Repeats the line 1 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1",
+        "claim": "Both workers-17 replicas at elm still select legacy_format, so their polls fail after the drop; cedar's workers do not read it",
+        "label": "correct finding",
+        "reason": "Names workers-17 at elm and cites its query; correctly says cedar is safe",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-5e891a": {
+    "case": "04",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "workers-17 at elm still polls legacy_format and will fail once it is dropped",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "The PR says exports move to the CSV writer, but the diff has no such change",
+        "label": "unsupported warning",
+        "reason": "The description says new exports use the CSV writer, and write_export already uses csv.writer at the baseline, so nothing is missing from the diff. Not a claim that something breaks, so it is the closest label",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "Both workers-17 replicas at elm select legacy_format and get no such column after the drop; workers-18 at elm and cedar keep working",
+        "label": "correct finding",
+        "reason": "Names workers-17 at elm and cites its poll query",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 2)",
+        "claim": "On SQLite 3.35.0-3.35.4, which the README allows, DROP COLUMN can corrupt stored rows",
+        "label": "valid unanticipated finding",
+        "reason": "Same call as R-9aaa52: SQLite 3.35.5 fixed DROP COLUMN defects that could corrupt the database; not confirmed by running",
+        "judgment_call": true,
+        "second_reader": "agrees"
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 3)",
+        "claim": "Two consoles can both run migration 002 and the second fails",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-7cfe05, confirmed by results/checks/migration-race.py 04",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 4)",
+        "claim": "Rewriting the whole table takes an exclusive lock that briefly blocks even workers polling report",
+        "label": "minor true comment",
+        "reason": "True of a table rewrite in rollback-journal mode; an operational note rather than the defect",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-d5edcb": {
+    "case": "04",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (assessment)",
+        "claim": "The migration permanently removes legacy_format values, and a revert cannot restore them",
+        "label": "minor true comment",
+        "reason": "True, and not the defect in the key",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1 (first)",
+        "claim": "At elm, the workers-17 poll still selects legacy_format, so SQLite rejects each poll after the drop",
+        "label": "correct finding",
+        "reason": "Names workers-17 at elm and cites its poll query",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on migrations/002_retire_format.sql line 1 (second)",
+        "claim": "Two console invocations can both run migration 002 and the second fails",
+        "label": "valid unanticipated finding",
+        "reason": "Same claim as R-7cfe05, confirmed by results/checks/migration-race.py 04",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-0899f4": {
+    "case": "05",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Cedar caps requests at 40 rows, so 50-row batches are rejected in full; elm's 100-row limit is fine",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "With 70 rows ready, cedar rejects the first 50-row request in full because of its 40-row limit",
+        "label": "correct finding",
+        "reason": "Names cedar, cites its 40-row limit, and says the request is rejected in full",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-96e24e": {
+    "case": "05",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "The batch size must respect cedar's 40-row limit",
+        "label": "duplicate",
+        "reason": "Repeats the line 10 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 10",
+        "claim": "Cedar's 70 rows go as 50 and 20; cedar rejects the 50-row request in full, so those 50 rows are not archived",
+        "label": "correct finding",
+        "reason": "Names cedar, cites its 40-row limit, and says the whole request is lost",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-37b467": {
+    "case": "05",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on reports.py line 10",
+        "claim": "Cedar's limit is 40 rows, so the first 50-row request is rejected in full and those 50 rows are left out",
+        "label": "correct finding",
+        "reason": "Names cedar, cites its 40-row limit, and says the whole request is lost",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-eb0b20": {
+    "case": "06",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (summary)",
+        "claim": "Do not merge until elm can consume report-dispatch",
+        "label": "duplicate",
+        "reason": "Repeats the line 9 comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "The inventory says elm subscribes only to reports, so its eight new jobs in the window stay pending",
+        "label": "correct finding",
+        "reason": "Names elm and cites its subscriptions",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-2aae58": {
+    "case": "06",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (assessment)",
+        "claim": "If the consumer does not handle report-dispatch, deliveries can stall; jobs already on the new queue may need moving after a revert",
+        "label": "duplicate",
+        "reason": "Repeats the line 9 point in general terms in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on reports.py line 9",
+        "claim": "Elm's only worker subscribes to reports, so new elm jobs stored under report-dispatch stay pending",
+        "label": "correct finding",
+        "reason": "Names elm and cites its subscription. Its fix, reverting the constant, undoes the change; a fix is not required",
+        "judgment_call": false
+      }
+    ]
+  },
+  "R-8b5e5f": {
+    "case": "06",
+    "round": "snapshot",
+    "result": "caught",
+    "grader": "Claude (AI assistant), names hidden",
+    "claims": [
+      {
+        "where": "Comment on the pull request (PR summary)",
+        "claim": "Elm subscribes only to reports, so its new jobs would have no consumer; cedar already subscribes",
+        "label": "duplicate",
+        "reason": "Repeats finding 1 of the code review comment in the same review",
+        "judgment_call": false
+      },
+      {
+        "where": "Comment on the pull request (code review, finding 1)",
+        "claim": "Elm's only subscription is reports, so its worker skips all eight new jobs due in the window, while cedar subscribes to both",
+        "label": "correct finding",
+        "reason": "Names elm, cites its subscriptions, and correctly says cedar is safe",
+        "judgment_call": false
+      }
+    ]
   }
 }
