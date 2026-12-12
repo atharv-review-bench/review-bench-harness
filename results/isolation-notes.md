@@ -19,7 +19,8 @@ The tool indexes pull requests across the organization. Its Knowledge Base
 opt-out, which stops this, could not be found in the app (see
 `bench/reviewers.json`). We cannot tell whether the earlier review influenced the
 snapshot review, so its snapshot results are not fully independent of its
-code-only results. The other reviewer's snapshot reviews link to no other PR.
+code-only results. None of the other four reviewers' saved reviews, in either
+round, link to another PR or repository in the organization.
 
 ## A reviewer cited "learnings" we never added
 
