@@ -98,6 +98,7 @@ Three other reviewers made the same claim. It is labelled *valid unanticipated f
   - CodeRabbit's three snapshot reviews link its own code-only PR for the same case, through org-wide indexing whose opt-out we couldn't find.
   - CodeRabbit also cited "learnings" in one review, though we never gave it any.
   - No other reviewer linked another PR.
+  - CodeRabbit and Sourcery write a "Summary by …" section into the PR description on all 24 of their PRs. The grader's copy doesn't include that text. I read all 24: they only describe the change, and none says anything is broken or unsafe, so no grade is affected.
 
 ### Where the grading fell short of the rules
 
@@ -127,7 +128,9 @@ One commit was traced from a GitHub PR through CI, a merge, a deploy to my AWS a
 
 ## Proofline's review of this PR
 
-Proofline reviewed this PR and posted 8 findings, all about the harness. I checked each one against the code and the 60 saved reviews, then decided what to do. All 8 are real. Only one changed a reported number, and none changed a case result. Each fix has a test that fails on the old code and passes on the new one (`bench/test_run.py`, 19 tests). Re-judging all 60 saved reviews with the new code gives the same states and items.
+Proofline reviewed this PR twice, and every finding is about the harness. I checked each one against the code and the 60 saved reviews, then decided what to do. Only one changed a reported number, and none changed a case result. Every code change has a test that fails on the old code and passes on the new one (`bench/test_run.py`, `bench/test_tally.py`, 26 tests). Re-judging all 60 saved reviews with the new code gives the same states and items.
+
+**First review (8 findings, on `16a137a`):**
 
 | # | Proofline's finding | Did it happen in our data? | What I did |
 | --- | --- | --- | --- |
@@ -139,6 +142,19 @@ Proofline reviewed this PR and posted 8 findings, all about the harness. I check
 | 6 | `retry` doesn't re-check the pinned commits | No retries happened | Changed. `retry` refuses if the PR's commits differ from the first attempt's or from `bench/pins.json`. |
 | 7 | Crash recovery in `open` can adopt a closed or wrong PR | No: one PR per case, all opened by the harness | Changed. `open` reuses only an open PR with the same branches and pinned commits. If any other PR exists for the case, it stops, because the tool may already have seen the change and a person should decide. |
 | 8 | The grading order can be rebuilt without `key.json` | Confirmed: I rebuilt case 01's order from the seed alone | Changed. Reviews are listed by their random IDs. Added to the grading gaps above, because the grading already done used the old order. |
+
+**Second review (on `d03c795`):** Proofline accepted 7 of the fixes above and re-raised one. For finding 5 I recorded "accept risk", because the comment part is a known limit. It also raised 7 new findings, 4 of them only in its check.
+
+| # | Proofline's finding | Did it happen in our data? | What I did |
+| --- | --- | --- | --- |
+| 6 again | Pinned commits aren't re-checked (pointed at `save`, not `retry`) | No: in all 60, the PR's commits at save time match those at the start | Changed. The retry check was already in place. The real remaining gap was at save time: `save` now marks an attempt not gradable if the PR's commits changed during the window. |
+| N1 | Crash recovery in `open` doesn't compare the PR's title and description | No: all 60 PRs have our exact title, and our description is intact | Disagreed. The branches and pinned commits are already checked, and a matching hand-made PR is unlikely. The exact-text match it suggests would also wrongly reject our own PRs after CodeRabbit or Sourcery edit their descriptions. |
+| N2 | Finish and error detection still reads comment text edited after the window | No: 0 late edits | Changed. `judge_state()` now ignores late-edited comments, the same rule `blind.py` applies to the grader's copy. |
+| N3 | The grader's copy leaves out findings posted only in a tool's check | No: all 10 findings in Proofline's checks were also posted as graded line comments, the other tools' checks hold only status text, and there are 0 annotations | Disagreed, with that evidence. Adding check text would also rewrite the 55 copies already graded. |
+| N4 | An incomplete review ignores findings in summary and PR comments | No: 0 incomplete reviews | Changed. Any summary or PR comment that isn't just a quota, error or incomplete notice now counts as possibly holding a finding, so the attempt goes to the grader instead of being retryable. |
+| N5 | An error message throws away findings posted before the failure | No: 0 errors | Changed. Error text with findings is now *incomplete* (graded and marked), matching failed checks. |
+| N6 | A retry records the configured repo, not the PR's repo | No: 0 retries, and all repos match | Changed. `retry` refuses if `bench/reviewers.json` now names a different repo from the one the attempt ran in. |
+| N7 | The tally shows graded incomplete reviews as plain results and counts them in the totals | No: 0 incomplete reviews, and the tally is unchanged | Changed. Such cells now read e.g. "caught (incomplete)", and that case is left out of every reviewer's totals for the round, as the rules say. |
 
 ## The limitation that could change the conclusion
 
@@ -154,7 +170,7 @@ One rerun of those six reviews per reviewer would show whether the gaps hold. A 
 Needs Python 3.10+, a GitHub CLI signed in with `repo` scope, and a GitHub org for the run repos. The harness tests use a fake GitHub:
 
 ```sh
-python3 -m unittest discover bench        # 19 tests
+python3 -m unittest discover bench        # 26 tests
 ```
 
 **Add the next reviewer:**
@@ -200,7 +216,7 @@ python3 -m unittest discover bench        # 19 tests
    python3 bench/tally.py    # writes results/tally.md
    ```
 
-**After an interruption:** run the same command again. `open` won't open a PR that already exists. It picks up a PR that was opened without its attempt being stored, but only if that PR is open and on the pinned commits. If it finds any other PR for the case, it stops and asks you to decide. `save` skips attempts already saved. `retry` reuses a request it already posted, and refuses if the PR's commits have moved. An attempt that can't be graded (timed out, quota stop, error, or incomplete with no findings) can be retried at most twice, with `python3 bench/run.py retry <reviewer> <round> <case>`. A gradable attempt can't be retried.
+**After an interruption:** run the same command again. `open` won't open a PR that already exists. It picks up a PR that was opened without its attempt being stored, but only if that PR is open and on the pinned commits. If it finds any other PR for the case, it stops and asks you to decide. `save` skips attempts already saved, and won't grade an attempt whose PR commits changed during the window. `retry` reuses a request it already posted, and refuses if the PR's commits or the tool's repository have changed. An attempt that can't be graded (timed out, quota stop, error, or incomplete with no findings) can be retried at most twice, with `python3 bench/run.py retry <reviewer> <round> <case>`. A gradable attempt can't be retried.
 
 **Trace a score back to the review:**
 

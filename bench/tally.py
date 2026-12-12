@@ -60,7 +60,11 @@ def main():
                 if not cell:
                     row.append("not attempted")
                 elif cell["blind"]:
-                    row.append(f"[{SHORT.get(cell['result'], cell['result'])}](blind/{cell['blind']}.md)")
+                    # The rules mark a graded incomplete review as incomplete.
+                    label = SHORT.get(cell["result"], cell["result"])
+                    if cell["attempt"]["state"] != "completed":
+                        label += f" ({cell['attempt']['state']})"
+                    row.append(f"[{label}](blind/{cell['blind']}.md)")
                 else:
                     row.append(cell["result"])
             lines.append(f"| {names[slug]} | " + " | ".join(row) + " |")
@@ -75,7 +79,9 @@ def main():
     shared = {}
     for round_name, (_, cases) in ROUNDS.items():
         shared[round_name] = [case for case in cases
-                              if all(cells.get((slug, round_name, case), {}).get("blind") for slug in reviewers)]
+                              if all(cells.get((slug, round_name, case), {}).get("blind")
+                                     and cells[(slug, round_name, case)]["attempt"]["state"] == "completed"
+                                     for slug in reviewers)]
 
     def count(slug, round_name, cases, wanted):
         done = [case for case in cases if case in shared[round_name]]

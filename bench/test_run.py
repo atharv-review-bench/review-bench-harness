@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import sys
 import tempfile
 import unittest
 from argparse import Namespace
@@ -32,6 +33,11 @@ def check(title, minutes, conclusion="success", started=0):
             "output": {"title": title, "summary": None, "text": None, "annotations_count": 0}}
 
 
+def note(minutes, body, edited=None):
+    """A comment by the reviewer on the PR itself, not on a line."""
+    return comment(minutes, edited=edited) | {"body": body}
+
+
 def pull(state="open", base="pilot/base", shas=(PINS["base"], PINS["01"]), number=1):
     return {"number": number, "html_url": f"url/{number}", "created_at": stamp(0), "state": state,
             "base": {"ref": base, "sha": shas[0]}, "head": {"ref": "pilot/01", "sha": shas[1]}}
@@ -43,9 +49,9 @@ def comment(minutes, user=BOT, edited=None):
 
 
 class FakeGitHub:
-    def __init__(self, checks=(), comments=(), opened=0, pulls=()):
+    def __init__(self, checks=(), comments=(), opened=0, pulls=(), notes=()):
         self.checks, self.comments, self.opened = list(checks), list(comments), opened
-        self.pulls, self.posts, self.requests = list(pulls), [], []
+        self.pulls, self.posts, self.requests, self.notes = list(pulls), [], [], list(notes)
 
     def api(self, path, **fields):
         if path == "user":
@@ -66,7 +72,7 @@ class FakeGitHub:
         if "/pulls?" in path:
             return self.pulls
         if path.endswith("issues/1/comments"):
-            return self.requests
+            return self.requests + self.notes
         return self.comments if path.endswith("pulls/1/comments") else []
 
 
@@ -85,8 +91,12 @@ class RunTest(unittest.TestCase):
                 step(self.args, CONFIG, "01")
             return run.attempts("proofline", "01", "code")
 
-    def state(self, *checks, comments=()):
-        attempt = self.call(FakeGitHub(checks, comments), run.open_case, run.save_case)[0]
+    def state(self, *checks, comments=(), notes=(), config=CONFIG):
+        folder = tempfile.TemporaryDirectory()  # a fresh store, so one test can judge several reviews
+        self.addCleanup(folder.cleanup)
+        self.raw = Path(folder.name)
+        with mock.patch.object(sys.modules[__name__], "CONFIG", config):
+            attempt = self.call(FakeGitHub(checks, comments, notes=notes), run.open_case, run.save_case)[0]
         return attempt["state"], attempt["gradable"]
 
     def test_quiet_review_is_completed(self):
@@ -190,6 +200,38 @@ class RunTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.call(github, run.open_case)
             self.assertEqual(github.posts, [])
+
+
+    # Changes made after Proofline's second review of the harness (PR #2).
+
+    def test_a_pull_request_whose_commits_moved_is_not_graded(self):
+        github = FakeGitHub([check("Proofline review finished: no new findings", 10)])
+        self.call(github, run.open_case)
+        github.pulls[-1]["head"]["sha"] = "0" * 40
+        attempt = self.call(github, run.save_case)[0]
+        self.assertEqual((attempt["state"], attempt["gradable"]), ("completed", False))
+
+    def test_a_finish_marker_added_after_the_window_does_not_count(self):
+        qodo = dict(CONFIG, finished_pattern="Code Review by Qodo")
+        self.assertEqual(self.state(notes=[note(2, "Code Review by Qodo: 1 bug", edited=14)], config=qodo),
+                         ("timed out", False))
+        self.assertEqual(self.state(notes=[note(2, "Code Review by Qodo: 1 bug")], config=qodo), ("completed", True))
+
+    def test_an_incomplete_review_with_a_finding_in_a_summary_is_graded(self):
+        result = self.state(check("Proofline review incomplete", 10), notes=[note(9, "Rows can be skipped")])
+        self.assertEqual(result, ("incomplete", True))
+
+    def test_an_error_after_findings_is_graded_as_incomplete(self):
+        stopped = check("Proofline review stopped", 10)
+        self.assertEqual(self.state(stopped, comments=[comment(9)]), ("incomplete", True))
+        self.assertEqual(self.state(stopped, notes=[note(9, "Proofline review stopped: timeout")]), ("error", False))
+
+    def test_retry_refuses_a_changed_repository(self):
+        github = FakeGitHub()
+        self.call(github, run.open_case, run.save_case)
+        with mock.patch.dict(CONFIG["repos"], {"code": "elsewhere/run"}), self.assertRaises(SystemExit):
+            self.call(github, run.retry_case)
+        self.assertEqual(github.requests, [])
 
 
 if __name__ == "__main__":

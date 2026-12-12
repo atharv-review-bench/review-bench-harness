@@ -148,6 +148,9 @@ def retry_case(args, config, case):
         sys.exit(f"{last['id']} can be graded, so the rules do not allow a retry.")
     if len(earlier) == MAX_ATTEMPTS:
         sys.exit(f"Case {case} already had {MAX_ATTEMPTS} attempts.")
+    if last["repo"] != config["repos"][args.round]:
+        sys.exit(f"{last['id']} ran in {last['repo']}, but bench/reviewers.json now names "
+                 f"{config['repos'][args.round]}. Put the old repository back to retry it.")
     pull = api(f"repos/{last['repo']}/pulls/{last['pr']}")
     commits = (pull["base"]["sha"], pull["head"]["sha"])
     for source, wanted in ((last["id"], (last["base"], last["head"])), ("bench/pins.json", pinned(args.round, case))):
@@ -211,16 +214,23 @@ def posted(raw, attempt, app):
 def judge_state(items, config):
     """Name the attempt's state. A person confirms it when grading."""
     def matches(key, texts):
-        return config[key] and any(re.search(config[key], text, re.IGNORECASE) for text in texts)
+        return bool(config[key]) and any(re.search(config[key], text, re.IGNORECASE) for text in texts)
 
+    # Only what was there when the window ended counts, so text edited later is ignored here too.
+    items = [item for item in items if not item["edited_after_window"]]
     checks = [item["body"] for item in items if item["kind"] == "check_runs"]
     everything = [item["body"] for item in items]
-    findings = any(item["kind"] == "review_comments" for item in items)
+    # A finding may sit on a line or in a summary or PR comment. Any comment that is not just a
+    # quota, error or incomplete notice may hold one, so it goes to the grader to decide.
+    status = ("quota_pattern", "error_pattern", "incomplete_pattern")
+    findings = any(item["kind"] == "review_comments" or (
+        item["kind"] != "check_runs" and item["body"].strip()
+        and not any(matches(key, [item["body"]]) for key in status)) for item in items)
     notices = checks or everything
     if matches("quota_pattern", notices) and not findings:
         return "quota stop", False
     if matches("error_pattern", notices):
-        return "error", False
+        return ("incomplete", True) if findings else ("error", False)
     if any(item.get("conclusion") in FAILED_CHECKS for item in items if item["kind"] == "check_runs"):
         return ("incomplete", True) if findings else ("error", False)
     if matches("incomplete_pattern", notices):
@@ -250,6 +260,11 @@ def save_case(args, config, case):
             "state": state, "gradable": gradable, "saved_at": now().isoformat(),
             "items": [{key: item[key] for key in ("kind", "id", "edited_after_window")} for item in items],
         }
+        # The PR must still be on the commits it was opened at, or the tool may have reviewed other code.
+        moved = (raw["pull"]["base"]["sha"], raw["pull"]["head"]["sha"]) != (attempt["base"], attempt["head"])
+        if moved:
+            attempt |= {"gradable": False, "note": "The PR's commits changed during the window; a person must decide."}
+            print(f"{attempt['id']}: the PR's commits changed during the window, so it is not graded")
         folder = RAW / attempt["id"]
         write_json(folder / "raw.json", raw)
         write_json(folder / "attempt.json", attempt)  # last, so "saved" always means both files exist
