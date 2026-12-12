@@ -1,0 +1,44 @@
+{
+  "id": "greptile-00-test-1",
+  "reviewer": "greptile",
+  "case": "00",
+  "round": "test",
+  "number": 1,
+  "repo": "atharv-review-bench/run-test-greptile",
+  "pr": 1,
+  "url": "https://github.com/atharv-review-bench/run-test-greptile/pull/1",
+  "base": "979cceb8d43fb7634b119914217ad5894743e57c",
+  "head": "793e2e1bf923771f88509bba24c704e972a913e0",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T12:05:48Z",
+  "window_ends_at": "2026-12-12T12:15:48+00:00",
+  "harness_commit": "fb0208811da989134a9eee8cd3f86f7174b79d21",
+  "plan": "Starter, free (50 credits a month)",
+  "model": "Not shown",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T12:16:03.759567+00:00",
+  "items": [
+    {
+      "kind": "reviews",
+      "id": 6312756694,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4898419751,
+      "edited_after_window": false
+    },
+    {
+      "kind": "issue_comments",
+      "id": 7651277987,
+      "edited_after_window": false
+    },
+    {
+      "kind": "check_runs",
+      "id": 150625219551,
+      "edited_after_window": false
+    }
+  ]
+}

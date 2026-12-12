@@ -21,7 +21,7 @@ BLIND = ROOT / "results/blind"
 ROUND_NAMES = {"code": "code only", "snapshot": "with snapshot"}
 
 # Tool names and product words, replaced with "the reviewer".
-NAMES = re.compile(r"@?\b(prooflinedev|proofline|coderabbitai|coderabbit|code rabbit|change stack)\b(\[bot\])?", re.I)
+NAMES = re.compile(r"@?\b(prooflinedev|proofline|coderabbitai|coderabbit|code rabbit|change stack|greptile-apps|greptileai|greptile|qodo-code-review|qodo|sourcery-ai|sourcery)\b(\[bot\])?", re.I)
 # Collapsed sections that hold tool controls or metadata, not claims about the change.
 DROPPED_SECTIONS = re.compile(
     r"prompt to fix|prompt for|review info|run configuration|commits|files selected|files ignored|"

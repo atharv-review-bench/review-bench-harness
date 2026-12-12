@@ -56,11 +56,11 @@
     "plan": "14-day free trial",
     "model": "Not shown",
     "settings": "Defaults, no custom instructions",
-    "finished_pattern": null,
+    "finished_pattern": "Code Review by Qodo",
     "incomplete_pattern": null,
     "quota_pattern": null,
     "error_pattern": null,
-    "retry_comment": "/review",
+    "retry_comment": "/agentic_review",
     "repos": {
       "test": "atharv-review-bench/run-test-qodo",
       "code": "atharv-review-bench/run-qodo",
@@ -70,7 +70,7 @@
   "sourcery": {
     "name": "Sourcery",
     "app": "sourcery-ai",
-    "plan": "14-day free trial",
+    "plan": "14-day free trial (ends 2026-12-26)",
     "model": "Not shown",
     "settings": "Defaults, no custom instructions",
     "finished_pattern": null,
