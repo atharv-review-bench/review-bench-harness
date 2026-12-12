@@ -30,7 +30,7 @@
     "repos": {
       "test": "atharv-review-bench/run-test-coderabbit",
       "code": "atharv-review-bench/run-coderabbit",
-      "snapshot": null
+      "snapshot": "atharv-review-bench/run-coderabbit-snapshot"
     }
   }
 }
