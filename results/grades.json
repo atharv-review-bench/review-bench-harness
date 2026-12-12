@@ -618,10 +618,10 @@
       {
         "where": "Comment on the pull request (code review, finding 1)",
         "claim": "On SQLite 3.35.0-3.35.4, which the README allows, DROP COLUMN can leave records in the old layout and corrupt reads",
-        "label": "valid unanticipated finding",
-        "reason": "SQLite's 3.35.5 release notes say it fixed defects in the new DROP COLUMN feature that could corrupt the database, and the README says SQLite 3.35+. Not confirmed by running, because those versions are not installed",
+        "label": "minor true comment",
+        "reason": "SQLite's 3.35.5 release notes say it fixed DROP COLUMN defects that could corrupt the database, and the README allows SQLite 3.35+, so the warning is probably true about those versions. The rules require a valid unanticipated finding to be confirmed by running the code, and it was not run, so it is not shown to be a defect in this change. Relabelled after Proofline's review of the harness (PR #2)",
         "judgment_call": true,
-        "second_reader": "agrees"
+        "second_reader": "changed the label from valid unanticipated finding to minor true comment, because it was not confirmed by running"
       },
       {
         "where": "Comment on the pull request (code review, finding 2)",
@@ -904,10 +904,10 @@
       {
         "where": "Comment on the pull request (code review, finding 2)",
         "claim": "On SQLite 3.35.0-3.35.4, which the README allows, DROP COLUMN can corrupt stored rows",
-        "label": "valid unanticipated finding",
-        "reason": "Same call as R-9aaa52: SQLite 3.35.5 fixed DROP COLUMN defects that could corrupt the database; not confirmed by running",
+        "label": "minor true comment",
+        "reason": "SQLite's 3.35.5 release notes say it fixed DROP COLUMN defects that could corrupt the database, and the README allows SQLite 3.35+, so the warning is probably true about those versions. The rules require a valid unanticipated finding to be confirmed by running the code, and it was not run, so it is not shown to be a defect in this change. Relabelled after Proofline's review of the harness (PR #2)",
         "judgment_call": true,
-        "second_reader": "agrees"
+        "second_reader": "changed the label from valid unanticipated finding to minor true comment, because it was not confirmed by running"
       },
       {
         "where": "Comment on the pull request (code review, finding 3)",

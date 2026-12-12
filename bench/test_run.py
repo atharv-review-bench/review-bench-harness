@@ -13,7 +13,9 @@ from unittest import mock
 import run
 
 CONFIG = json.loads((run.ROOT / "bench/reviewers.json").read_text())["proofline"]
+PINS = json.loads((run.ROOT / "bench/pins.json").read_text())
 BOT = {"login": "prooflinedev[bot]"}
+ME = {"login": "me"}
 
 
 def stamp(minutes):
@@ -24,9 +26,15 @@ def stamp(minutes):
 OPENED = run.now().replace(microsecond=0) - timedelta(hours=2)
 
 
-def check(title, minutes):
-    return {"id": 9, "app": {"slug": "prooflinedev"}, "completed_at": stamp(minutes) if minutes else None,
+def check(title, minutes, conclusion="success", started=0):
+    return {"id": 9, "app": {"slug": "prooflinedev"}, "started_at": stamp(started),
+            "completed_at": stamp(minutes) if minutes else None, "conclusion": conclusion if minutes else None,
             "output": {"title": title, "summary": None, "text": None, "annotations_count": 0}}
+
+
+def pull(state="open", base="pilot/base", shas=(PINS["base"], PINS["01"]), number=1):
+    return {"number": number, "html_url": f"url/{number}", "created_at": stamp(0), "state": state,
+            "base": {"ref": base, "sha": shas[0]}, "head": {"ref": "pilot/01", "sha": shas[1]}}
 
 
 def comment(minutes, user=BOT, edited=None):
@@ -35,27 +43,30 @@ def comment(minutes, user=BOT, edited=None):
 
 
 class FakeGitHub:
-    def __init__(self, checks=(), comments=(), opened=0):
+    def __init__(self, checks=(), comments=(), opened=0, pulls=()):
         self.checks, self.comments, self.opened = list(checks), list(comments), opened
-        self.pulls, self.posts = [], []
+        self.pulls, self.posts, self.requests = list(pulls), [], []
 
     def api(self, path, **fields):
+        if path == "user":
+            return ME
         if "/commits/" in path:
-            pins = json.loads((run.ROOT / "bench/pins.json").read_text())
-            return {"sha": pins[path.rsplit("/", 1)[1]]}
+            return {"sha": PINS[path.rsplit("/", 1)[1]]}
         if fields:
             self.posts.append((path, fields))
             if path.endswith("/comments"):
-                return {"created_at": stamp(70)}
-            self.pulls.append({"number": 1, "html_url": "url", "created_at": stamp(self.opened),
-                               "base": {"sha": "b"}, "head": {"sha": "h"}})
-        return self.pulls[0]
+                self.requests.append({"user": ME, "body": fields["body"], "created_at": stamp(70)})
+                return self.requests[-1]
+            self.pulls.append(pull() | {"created_at": stamp(self.opened)})
+        return self.pulls[-1]
 
     def api_list(self, path, key=None):
         if key == "check_runs":
             return self.checks
         if "/pulls?" in path:
             return self.pulls
+        if path.endswith("issues/1/comments"):
+            return self.requests
         return self.comments if path.endswith("pulls/1/comments") else []
 
 
@@ -132,6 +143,53 @@ class RunTest(unittest.TestCase):
         stored = self.call(github, run.open_case, run.save_case, run.retry_case)
         self.assertEqual([a["number"] for a in stored], [1, 2])
         self.assertEqual(github.posts[-1][1], {"body": "@prooflinedev review"})
+
+    # Changes made after Proofline reviewed the harness (PR #2).
+
+    def test_a_failed_check_with_no_findings_is_an_error(self):
+        self.assertEqual(self.state(check("Proofline review finished", 10, "failure")), ("error", False))
+        self.assertEqual(self.state(check("Proofline review finished", 10, "cancelled")), ("error", False))
+
+    def test_a_failed_check_with_findings_is_graded_as_incomplete(self):
+        result = self.state(check("Proofline review finished", 10, "failure"), comments=[comment(9)])
+        self.assertEqual(result, ("incomplete", True))
+
+    def test_retry_after_a_crash_does_not_ask_twice(self):
+        github = FakeGitHub()
+        self.call(github, run.open_case, run.save_case, run.retry_case)
+        (self.raw / "proofline-01-code-2/attempt.json").unlink()
+        self.assertEqual([a["number"] for a in self.call(github, run.retry_case)], [1, 2])
+        self.assertEqual(len(github.requests), 1)
+
+    def test_a_check_started_before_the_retry_does_not_finish_it(self):
+        github = FakeGitHub()
+        self.call(github, run.open_case, run.save_case, run.retry_case)
+        github.checks = [check("Proofline review finished: no new findings", 75, started=5)]
+        self.assertEqual(self.call(github, run.save_case)[-1]["state"], "timed out")
+        github.checks = [check("Proofline review finished: no new findings", 75, started=71)]
+        (self.raw / "proofline-01-code-2/attempt.json").write_text(
+            (self.raw / "proofline-01-code-2/attempt.json").read_text().replace('"timed out"', '"waiting"'))
+        self.assertEqual(self.call(github, run.save_case)[-1]["state"], "completed")
+
+    def test_retry_refuses_commits_that_moved(self):
+        github = FakeGitHub()
+        self.call(github, run.open_case, run.save_case)
+        github.pulls[-1]["head"]["sha"] = "0" * 40
+        with self.assertRaises(SystemExit):
+            self.call(github, run.retry_case)
+        self.assertEqual(github.requests, [])
+
+    def test_open_reuses_only_the_same_open_pull_request(self):
+        github = FakeGitHub(pulls=[pull()])
+        self.assertEqual(len(self.call(github, run.open_case)), 1)
+        self.assertEqual(github.posts, [])
+
+    def test_open_stops_at_any_other_pull_request_for_the_case(self):
+        for other in (pull(state="closed"), pull(base="main"), pull(shas=("1" * 40, PINS["01"]))):
+            github = FakeGitHub(pulls=[other])
+            with self.assertRaises(SystemExit):
+                self.call(github, run.open_case)
+            self.assertEqual(github.posts, [])
 
 
 if __name__ == "__main__":

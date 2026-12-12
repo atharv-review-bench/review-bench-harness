@@ -16,7 +16,7 @@ Reviewers are compared only on cases all five completed in that round. There is 
 | Proofline | 3 of 3 | 1 of 3 | 0 of 3 | 2 of 2 | 0 | 3 |
 | CodeRabbit | 3 of 3 | 1 of 3 | 3 of 3 | 2 of 2 | 0 | 3 |
 | Greptile | 3 of 3 | 1 of 3 | 3 of 3 | 2 of 2 | 0 | 0 |
-| Qodo | 3 of 3 | 3 of 3 | 3 of 3 | 1 of 2 | 3 | 6 |
+| Qodo | 3 of 3 | 3 of 3 | 3 of 3 | 1 of 2 | 3 | 4 |
 | Sourcery | 3 of 3 | 1 of 3 | 3 of 3 | 2 of 2 | 0 | 5 |
 
 What the table shows:
@@ -24,7 +24,7 @@ What the table shows:
 - **Code bugs (01–03):** every reviewer caught all three.
 - **Deployment-dependent bugs without the snapshot (04–06):** each reviewer caught case 06. Only Qodo also gave the general deployment warning needed for 04 and 05. Its case 04 credit was a hedged judgment call (see below).
 - **With the snapshot:** four reviewers named what breaks and cited the evidence in all three cases. Proofline caught none. On 04 and 05 it posted nothing about the change. On 06 it repeated its code-only warning without naming the affected worker or citing the snapshot.
-- **Correct changes (07–08):** the one false alarm was Qodo on case 07. It advised `CREATE INDEX CONCURRENTLY` for a SQLite app. Qodo also found the most real problems the keys did not anticipate, so it was the broadest reviewer and the noisiest.
+- **Correct changes (07–08):** the one false alarm was Qodo on case 07. It advised `CREATE INDEX CONCURRENTLY` for a SQLite app. Qodo was the broadest reviewer from the code alone, and also the only one with unsupported warnings. Sourcery confirmed the most real problems the keys did not anticipate.
 
 ### Coverage by provider and case
 
@@ -103,9 +103,9 @@ Three other reviewers made the same claim. It is labelled *valid unanticipated f
 
 - **The two batches were graded differently.**
   - I graded the first 22 reviews (Proofline and CodeRabbit) myself, from the name-free copies. A second reader graded their 4 judgment calls without seeing my labels, and agreed with all 4.
-  - The other 33 reviews (Greptile, Qodo and Sourcery) were graded by an AI assistant (Claude) from the name-free copies, and I was the second reader for their 9 judgment calls. Claude's proposed label was in the same message as each call. I decided without reading it, but the setup didn't hide it as the rules require. I changed one label (above).
+  - The other 33 reviews (Greptile, Qodo and Sourcery) were graded by an AI assistant (Claude) from the name-free copies, and I was the second reader for their 9 judgment calls. Claude's proposed label was in the same message as each call. I decided without reading it, but the setup didn't hide it as the rules require. I changed three labels: one during grading (above), and two after Proofline's review of this PR (below).
   - Names were hidden in the graded copies, but the graders also ran the harness and could open the original PRs. Some tools have a recognizable comment style. Whether a grader could tell who wrote a review was not recorded per review.
-- **Two claims credited without running them.** Qodo's warning that `DROP COLUMN` can corrupt data on SQLite 3.35.0–3.35.4 (in `R-9aaa52` and `R-5e891a`) is labelled *valid unanticipated finding* on the strength of SQLite's release notes. I couldn't run those SQLite versions. Neither label changes a case result.
+- **The grading order could be rebuilt.** `bench/blind.py` listed each case's reviews in a seeded shuffle. Anyone who knew the seed and the order the reviewers were added could rebuild which ID was which, without `key.json`. Nobody did, but that can't be proven. The order is now sorted by the random IDs; `results/blind/README.md` keeps the order that was actually used.
 
 ## Live deployment trace
 
@@ -125,6 +125,21 @@ One commit was traced from a GitHub PR through CI, a merge, a deploy to my AWS a
 - Each call builds a fresh in-memory database and runs every migration, so the live call shows that the case 07 migration runs and the report still delivers.
 - Everything about existing data, table size, workers and the two-site records in cases 04–06 comes from the supplied snapshots, not from this deployment.
 
+## Proofline's review of this PR
+
+Proofline reviewed this PR and posted 8 findings, all about the harness. I checked each one against the code and the 60 saved reviews, then decided what to do. All 8 are real. Only one changed a reported number, and none changed a case result. Each fix has a test that fails on the old code and passes on the new one (`bench/test_run.py`, 19 tests). Re-judging all 60 saved reviews with the new code gives the same states and items.
+
+| # | Proofline's finding | Did it happen in our data? | What I did |
+| --- | --- | --- | --- |
+| 1 | Comment edits after the window are still graded | No: 0 of 60 reviews edited late | Changed. `blind.py` now withholds an edited comment's text and tells the grader to take the version from GitHub's edit history at the window's end. Edits to a review's top-level summary can't be detected, because GitHub gives them no edit time. That limit is stated here. |
+| 2 | Two Qodo SQLite claims got *valid unanticipated finding* without being run | Yes | Agreed. Both are now *minor true comment* (judgment calls, second reader's decision): probably true about SQLite 3.35.0–3.35.4, but not run, so not shown to be a defect in this change. Qodo's valid unanticipated findings go from 6 to 4. |
+| 3 | A failed or cancelled reviewer check counts as "completed" | No: all 48 reviewer checks succeeded | Changed. A failed check with no findings is now *error* (retryable). With findings it is *incomplete* (graded and marked), as the rules say. |
+| 4 | Rerunning `retry` after a crash posts a second request | No retries happened | Changed. `retry` first looks for its own request posted after the last window and reuses it, the same way `open` reuses a PR. |
+| 5 | A late answer to the first attempt can be credited to the retry | No retries happened | Partly changed. A check now counts only if it started after the attempt began, so a slow first-run check can't finish a retry. Comments carry no such time, so a late comment from an earlier attempt still can't be told apart. A fresh PR per retry would fix that, but it would show the tool the same change twice, so I left it as a known limit. |
+| 6 | `retry` doesn't re-check the pinned commits | No retries happened | Changed. `retry` refuses if the PR's commits differ from the first attempt's or from `bench/pins.json`. |
+| 7 | Crash recovery in `open` can adopt a closed or wrong PR | No: one PR per case, all opened by the harness | Changed. `open` reuses only an open PR with the same branches and pinned commits. If any other PR exists for the case, it stops, because the tool may already have seen the change and a person should decide. |
+| 8 | The grading order can be rebuilt without `key.json` | Confirmed: I rebuilt case 01's order from the seed alone | Changed. Reviews are listed by their random IDs. Added to the grading gaps above, because the grading already done used the old order. |
+
 ## The limitation that could change the conclusion
 
 **Each pair ran once.** There are no repeats, so we don't know how much a reviewer varies from run to run. The biggest difference between reviewers rests on very few reviews:
@@ -139,7 +154,7 @@ One rerun of those six reviews per reviewer would show whether the gaps hold. A 
 Needs Python 3.10+, a GitHub CLI signed in with `repo` scope, and a GitHub org for the run repos. The harness tests use a fake GitHub:
 
 ```sh
-python3 -m unittest discover bench        # 12 tests
+python3 -m unittest discover bench        # 19 tests
 ```
 
 **Add the next reviewer:**
@@ -185,7 +200,7 @@ python3 -m unittest discover bench        # 12 tests
    python3 bench/tally.py    # writes results/tally.md
    ```
 
-**After an interruption:** run the same command again. `open` won't open a PR that already exists. It also picks up a PR that was opened without its attempt being stored. `save` skips attempts already saved. An attempt that can't be graded (timed out, quota stop, error, or incomplete with no findings) can be retried at most twice, with `python3 bench/run.py retry <reviewer> <round> <case>`. A gradable attempt can't be retried.
+**After an interruption:** run the same command again. `open` won't open a PR that already exists. It picks up a PR that was opened without its attempt being stored, but only if that PR is open and on the pinned commits. If it finds any other PR for the case, it stops and asks you to decide. `save` skips attempts already saved. `retry` reuses a request it already posted, and refuses if the PR's commits have moved. An attempt that can't be graded (timed out, quota stop, error, or incomplete with no findings) can be retried at most twice, with `python3 bench/run.py retry <reviewer> <round> <case>`. A gradable attempt can't be retried.
 
 **Trace a score back to the review:**
 

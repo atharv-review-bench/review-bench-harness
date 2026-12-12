@@ -30,6 +30,8 @@ ROUNDS = {
     "snapshot": ["04", "05", "06"],
 }
 FROZEN = ["docs/scoring-rules.md", "answer-key", "bench", "cases"]
+# Check outcomes that mean the review did not run to the end.
+FAILED_CHECKS = {"failure", "cancelled", "timed_out", "action_required", "stale", "skipped", "startup_failure"}
 
 
 def run(*command):
@@ -103,21 +105,37 @@ def require_frozen():
         sys.exit(f"Commit these first, so the attempt records the exact rules it ran under:\n{changed}")
 
 
+def pinned(round_name, case):
+    """The (base, head) commits a case must be reviewed at, or None in the test round."""
+    if round_name == "test":
+        return None
+    pins = json.loads((ROOT / "bench/pins.json").read_text())
+    return pins["base"], pins[case]
+
+
 def open_case(args, config, case):
     if attempts(args.reviewer, case, args.round):
         return print(f"{args.reviewer}-{case}-{args.round}: already opened")
     repo = config["repos"][args.round]
     base, head = "pilot/base", f"pilot/{case}"
-    if args.round != "test":
-        pins = json.loads((ROOT / "bench/pins.json").read_text())
-        for branch, pin in ((base, pins["base"]), (head, pins[case])):
+    pins = pinned(args.round, case)
+    if pins:
+        for branch, pin in zip((base, head), pins):
             if (sha := api(f"repos/{repo}/commits/{branch}")["sha"]) != pin:
                 sys.exit(f"{repo} {branch} is at {sha}, expected {pin}")
     title, body = pr_text(case, args.round)
-    # An interrupted run may have opened the PR without storing the attempt.
+    # An interrupted run may have opened the PR without storing the attempt. Reuse it only if
+    # it is the PR this run would open. Any other PR for the case means the reviewer may
+    # already have seen the change, which a person has to judge.
     owner = repo.split("/")[0]
     existing = api_list(f"repos/{repo}/pulls?state=all&head={owner}:{head}")
-    pull = existing[0] if existing else api(f"repos/{repo}/pulls", title=title, body=body, base=base, head=head)
+    same = [pull for pull in existing if pull["state"] == "open" and pull["base"]["ref"] == base
+            and (not pins or (pull["base"]["sha"], pull["head"]["sha"]) == pins)]
+    if existing and not same:
+        found = ", ".join(pull["html_url"] for pull in existing)
+        sys.exit(f"{repo} already has another PR from {head} ({found}). "
+                 "The reviewer may have seen this change: decide by hand before opening a new one.")
+    pull = same[0] if same else api(f"repos/{repo}/pulls", title=title, body=body, base=base, head=head)
     new_attempt(args, config, case, 1, pull, pull["created_at"], "pull request opened")
 
 
@@ -131,7 +149,18 @@ def retry_case(args, config, case):
     if len(earlier) == MAX_ATTEMPTS:
         sys.exit(f"Case {case} already had {MAX_ATTEMPTS} attempts.")
     pull = api(f"repos/{last['repo']}/pulls/{last['pr']}")
-    comment = api(f"repos/{last['repo']}/issues/{last['pr']}/comments", body=config["retry_comment"])
+    commits = (pull["base"]["sha"], pull["head"]["sha"])
+    for source, wanted in ((last["id"], (last["base"], last["head"])), ("bench/pins.json", pinned(args.round, case))):
+        if wanted and commits != wanted:
+            sys.exit(f"{last['url']} is now at base {commits[0]}, head {commits[1]}, not the commits in "
+                     f"{source}. A retry must review the same code.")
+    # An interrupted retry may have posted its request without storing the attempt.
+    issue = f"repos/{last['repo']}/issues/{last['pr']}/comments"
+    me = api("user")["login"]
+    earlier_requests = [comment for comment in api_list(issue)
+                        if comment["user"]["login"] == me and comment["body"].strip() == config["retry_comment"]
+                        and parse_time(comment["created_at"]) > parse_time(last["window_ends_at"])]
+    comment = earlier_requests[0] if earlier_requests else api(issue, body=config["retry_comment"])
     new_attempt(args, config, case, last["number"] + 1, pull, comment["created_at"], config["retry_comment"])
 
 
@@ -167,10 +196,15 @@ def posted(raw, attempt, app):
                 late_edit = parse_time(item.get("updated_at") or created) > end
                 items.append({"kind": kind, "id": item["id"], "body": item["body"] or "", "edited_after_window": late_edit})
     for check in raw["check_runs"]:
-        if check["app"]["slug"] == app and check["completed_at"] and start <= parse_time(check["completed_at"]) <= end:
+        # A check that started before this attempt belongs to an earlier one, even if it finishes
+        # inside this window. Comments carry no such time, so a late comment from an earlier
+        # attempt on the same PR cannot be told apart (see REPORT.md).
+        if (check["app"]["slug"] == app and check["completed_at"] and start <= parse_time(check["completed_at"]) <= end
+                and parse_time(check["started_at"]) >= start):
             output = check["output"]
             text = "\n".join(filter(None, (output["title"], output["summary"], output["text"])))
-            items.append({"kind": "check_runs", "id": check["id"], "body": text, "edited_after_window": False})
+            items.append({"kind": "check_runs", "id": check["id"], "body": text, "edited_after_window": False,
+                          "conclusion": check["conclusion"]})
     return items
 
 
@@ -187,6 +221,8 @@ def judge_state(items, config):
         return "quota stop", False
     if matches("error_pattern", notices):
         return "error", False
+    if any(item.get("conclusion") in FAILED_CHECKS for item in items if item["kind"] == "check_runs"):
+        return ("incomplete", True) if findings else ("error", False)
     if matches("incomplete_pattern", notices):
         return "incomplete", findings
     finished = matches("finished_pattern", everything) if config["finished_pattern"] else bool(checks)
@@ -218,7 +254,9 @@ def save_case(args, config, case):
         write_json(folder / "raw.json", raw)
         write_json(folder / "attempt.json", attempt)  # last, so "saved" always means both files exist
         edited = sum(item["edited_after_window"] for item in items)
-        print(f"{attempt['id']}: {state}, {len(items)} items" + (f", {edited} edited after the window" if edited else ""))
+        print(f"{attempt['id']}: {state}, {len(items)} items" + (
+            f", {edited} edited after the window: blind.py withholds their text, so grade them from "
+            "GitHub's edit history as they read when the window ended" if edited else ""))
 
 
 def show_case(args, config, case):

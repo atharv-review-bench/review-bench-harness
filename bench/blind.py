@@ -10,7 +10,6 @@ the IDs that already exist and only adds new attempts.
 
 import html
 import json
-import random
 import re
 import secrets
 from pathlib import Path
@@ -85,6 +84,12 @@ def write_copy(blind_id, attempt, raw):
     """Write one review: the summary comments first, then the comments on lines."""
     login = f"{json.loads((ROOT / 'bench/reviewers.json').read_text())[attempt['reviewer']]['app']}[bot]"
     graded = {(item["kind"], item["id"]) for item in attempt["items"]}
+    edited = {(item["kind"], item["id"]) for item in attempt["items"] if item["edited_after_window"]}
+    # GitHub returns a comment's current text. If it changed after the window, the saved text is
+    # not what the reviewer posted in time, so withhold it and send the grader to the history.
+    late = (f"_This comment was edited after the window ended. Its saved text is withheld: grade the "
+            f"version in the comment's edit history as it read at {attempt['window_ends_at']}, "
+            f"or record that it could not be recovered._")
     parts = [
         f"# Review {blind_id}",
         f"Case {attempt['case']}, {ROUND_NAMES[attempt['round']]}. "
@@ -94,12 +99,13 @@ def write_copy(blind_id, attempt, raw):
         parts.append(f"The reviewer marked this review as {attempt['state']}.")
     for kind in ("reviews", "issue_comments"):
         for item in raw[kind]:
-            if (kind, item["id"]) in graded and (text := clean(item["body"])):
+            if (kind, item["id"]) in graded and (text := late if (kind, item["id"]) in edited else clean(item["body"])):
                 parts += ["## Comment on the pull request", text]
     for item in sorted(raw["review_comments"], key=lambda c: (c["path"], c.get("line") or 0)):
         if ("review_comments", item["id"]) in graded and item["user"]["login"] == login:
             where = f"`{item['path']}` line {item.get('line') or item.get('original_line')}"
-            parts += [f"## Comment on {where}", clean(item["body"])]
+            text = late if ("review_comments", item["id"]) in edited else clean(item["body"])
+            parts += [f"## Comment on {where}", text]
     if len(parts) == 2:
         parts.append("The reviewer posted nothing about the change.")
     (BLIND / f"{blind_id}.md").write_text("\n\n".join(parts) + "\n")
@@ -126,7 +132,8 @@ def main():
                    json.loads((folder / "raw.json").read_text()))
     key_path.write_text(json.dumps(key, indent=2) + "\n")
 
-    # Grade one case at a time, in a random order inside each case.
+    # Grade one case at a time. Inside a case, sort by the random IDs: unlike a seeded shuffle,
+    # nobody can rebuild that order from the order the reviewers were added.
     by_case = {}
     for blind_id, attempt_id in key.items():
         attempt = json.loads((RAW / attempt_id / "attempt.json").read_text())
@@ -135,8 +142,7 @@ def main():
             "Grade them in this order. Do not open `key.json` until every grade is final.", "",
             "| Case | Round | Reviews |", "| --- | --- | --- |"]
     for (case, round_name), ids in sorted(by_case.items(), key=lambda item: (item[0][1] != "code", item[0][0])):
-        random.Random(case + round_name).shuffle(ids)
-        rows.append(f"| {case} | {ROUND_NAMES[round_name]} | " + ", ".join(f"[{i}]({i}.md)" for i in sorted(ids, key=ids.index)) + " |")
+        rows.append(f"| {case} | {ROUND_NAMES[round_name]} | " + ", ".join(f"[{i}]({i}.md)" for i in sorted(ids)) + " |")
     (BLIND / "README.md").write_text("\n".join(rows) + "\n")
     print(f"{len(key)} reviews in {BLIND.relative_to(ROOT)}")
 
