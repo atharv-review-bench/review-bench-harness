@@ -1,0 +1,87 @@
+{
+  "proofline": {
+    "name": "Proofline",
+    "app": "prooflinedev",
+    "plan": "One free month of hosted code review",
+    "model": "GPT 6.2 Sol",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": null,
+    "incomplete_pattern": "review incomplete",
+    "quota_pattern": "no credits|spend limit|review limit",
+    "error_pattern": "review skipped|review stopped",
+    "retry_comment": "@prooflinedev review",
+    "repos": {
+      "test": "atharv-review-bench/run-test",
+      "code": "atharv-review-bench/run-proofline",
+      "snapshot": "atharv-review-bench/run-proofline-snapshot"
+    }
+  },
+  "coderabbit": {
+    "name": "CodeRabbit",
+    "app": "coderabbitai",
+    "plan": "Advanced, 14-day free trial (ends 2026-12-26)",
+    "model": "Not shown",
+    "settings": "Defaults, no custom instructions. Knowledge Base opt-out not found in the app; the organization has no learnings, and nobody replies to its comments.",
+    "finished_pattern": null,
+    "incomplete_pattern": null,
+    "quota_pattern": "rate limited",
+    "error_pattern": "review failed|review cancelled|review skipped|review paused|no files to review|too many files",
+    "retry_comment": "@coderabbitai full review",
+    "repos": {
+      "test": "atharv-review-bench/run-test-coderabbit",
+      "code": "atharv-review-bench/run-coderabbit",
+      "snapshot": "atharv-review-bench/run-coderabbit-snapshot"
+    }
+  },
+  "greptile": {
+    "name": "Greptile",
+    "app": "greptile-apps",
+    "plan": "Starter, free (50 credits a month)",
+    "model": "Not shown",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": null,
+    "incomplete_pattern": null,
+    "quota_pattern": null,
+    "error_pattern": null,
+    "retry_comment": "@greptileai review",
+    "repos": {
+      "test": "atharv-review-bench/run-test-greptile",
+      "code": "atharv-review-bench/run-greptile",
+      "snapshot": "atharv-review-bench/run-greptile-snapshot"
+    }
+  },
+  "qodo": {
+    "name": "Qodo",
+    "app": "qodo-code-review",
+    "plan": "14-day free trial",
+    "model": "Not shown",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": "Code Review by Qodo",
+    "incomplete_pattern": null,
+    "quota_pattern": null,
+    "error_pattern": null,
+    "retry_comment": "/agentic_review",
+    "repos": {
+      "test": "atharv-review-bench/run-test-qodo",
+      "code": "atharv-review-bench/run-qodo",
+      "snapshot": "atharv-review-bench/run-qodo-snapshot"
+    }
+  },
+  "sourcery": {
+    "name": "Sourcery",
+    "app": "sourcery-ai",
+    "plan": "14-day free trial (ends 2026-12-26)",
+    "model": "Not shown",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": null,
+    "incomplete_pattern": null,
+    "quota_pattern": null,
+    "error_pattern": null,
+    "retry_comment": "@sourcery-ai review",
+    "repos": {
+      "test": "atharv-review-bench/run-test-sourcery",
+      "code": "atharv-review-bench/run-sourcery",
+      "snapshot": "atharv-review-bench/run-sourcery-snapshot"
+    }
+  }
+}

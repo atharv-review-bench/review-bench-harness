@@ -1,0 +1,44 @@
+{
+  "id": "greptile-06-snapshot-1",
+  "reviewer": "greptile",
+  "case": "06",
+  "round": "snapshot",
+  "number": 1,
+  "repo": "atharv-review-bench/run-greptile-snapshot",
+  "pr": 3,
+  "url": "https://github.com/atharv-review-bench/run-greptile-snapshot/pull/3",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T12:17:07Z",
+  "window_ends_at": "2026-12-12T12:27:07+00:00",
+  "harness_commit": "52db8c2c9ac3c6c97328c6009d962aea0ef67c5f",
+  "plan": "Starter, free (50 credits a month)",
+  "model": "Not shown",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T12:27:26.894806+00:00",
+  "items": [
+    {
+      "kind": "reviews",
+      "id": 6312798870,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4898454383,
+      "edited_after_window": false
+    },
+    {
+      "kind": "issue_comments",
+      "id": 7651436215,
+      "edited_after_window": false
+    },
+    {
+      "kind": "check_runs",
+      "id": 150628513645,
+      "edited_after_window": false
+    }
+  ]
+}

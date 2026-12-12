@@ -1,0 +1,44 @@
+{
+  "id": "sourcery-06-code-1",
+  "reviewer": "sourcery",
+  "case": "06",
+  "round": "code",
+  "number": 1,
+  "repo": "atharv-review-bench/run-sourcery",
+  "pr": 6,
+  "url": "https://github.com/atharv-review-bench/run-sourcery/pull/6",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T12:16:49Z",
+  "window_ends_at": "2026-12-12T12:26:49+00:00",
+  "harness_commit": "52db8c2c9ac3c6c97328c6009d962aea0ef67c5f",
+  "plan": "14-day free trial (ends 2026-12-26)",
+  "model": "Not shown",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T12:27:07.317464+00:00",
+  "items": [
+    {
+      "kind": "reviews",
+      "id": 6312799300,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4898454764,
+      "edited_after_window": false
+    },
+    {
+      "kind": "issue_comments",
+      "id": 7651417532,
+      "edited_after_window": false
+    },
+    {
+      "kind": "check_runs",
+      "id": 150628425158,
+      "edited_after_window": false
+    }
+  ]
+}

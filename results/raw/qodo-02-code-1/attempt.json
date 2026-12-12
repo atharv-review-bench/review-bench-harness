@@ -1,0 +1,34 @@
+{
+  "id": "qodo-02-code-1",
+  "reviewer": "qodo",
+  "case": "02",
+  "round": "code",
+  "number": 1,
+  "repo": "atharv-review-bench/run-qodo",
+  "pr": 2,
+  "url": "https://github.com/atharv-review-bench/run-qodo/pull/2",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T12:16:35Z",
+  "window_ends_at": "2026-12-12T12:26:35+00:00",
+  "harness_commit": "52db8c2c9ac3c6c97328c6009d962aea0ef67c5f",
+  "plan": "14-day free trial",
+  "model": "Not shown",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T12:26:49.995797+00:00",
+  "items": [
+    {
+      "kind": "issue_comments",
+      "id": 7651418278,
+      "edited_after_window": false
+    },
+    {
+      "kind": "issue_comments",
+      "id": 7651430103,
+      "edited_after_window": false
+    }
+  ]
+}

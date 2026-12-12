@@ -1,0 +1,44 @@
+{
+  "id": "coderabbit-01-code-1",
+  "reviewer": "coderabbit",
+  "case": "01",
+  "round": "code",
+  "number": 1,
+  "repo": "atharv-review-bench/run-coderabbit",
+  "pr": 1,
+  "url": "https://github.com/atharv-review-bench/run-coderabbit/pull/1",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "b42257746fa78caad922340082a2a27ed00cdeb8",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T09:06:13Z",
+  "window_ends_at": "2026-12-12T09:16:13+00:00",
+  "harness_commit": "d5c201046eb33ac53a695bd4102e08ccd2b1bb4b",
+  "plan": "Advanced, 14-day free trial (ends 2026-12-26)",
+  "model": "Not shown",
+  "settings": "Defaults, no custom instructions. Knowledge Base opt-out not found in the app; the organization has no learnings, and nobody replies to its comments.",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T09:16:43.737162+00:00",
+  "items": [
+    {
+      "kind": "reviews",
+      "id": 6312099150,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4897862918,
+      "edited_after_window": false
+    },
+    {
+      "kind": "issue_comments",
+      "id": 7648856916,
+      "edited_after_window": false
+    },
+    {
+      "kind": "check_runs",
+      "id": 150573518985,
+      "edited_after_window": false
+    }
+  ]
+}

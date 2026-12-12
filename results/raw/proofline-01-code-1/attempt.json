@@ -1,0 +1,44 @@
+{
+  "id": "proofline-01-code-1",
+  "reviewer": "proofline",
+  "case": "01",
+  "round": "code",
+  "number": 1,
+  "repo": "atharv-review-bench/run-proofline",
+  "pr": 1,
+  "url": "https://github.com/atharv-review-bench/run-proofline/pull/1",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "b42257746fa78caad922340082a2a27ed00cdeb8",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T08:29:03Z",
+  "window_ends_at": "2026-12-12T08:39:03+00:00",
+  "harness_commit": "1ce100a5b35e6fdc270d58a58562fa2ace73f37c",
+  "plan": "One free month of hosted code review",
+  "model": "GPT 6.2 Sol",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T08:39:07.247694+00:00",
+  "items": [
+    {
+      "kind": "reviews",
+      "id": 6311949628,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4897742944,
+      "edited_after_window": false
+    },
+    {
+      "kind": "review_comments",
+      "id": 4897742945,
+      "edited_after_window": false
+    },
+    {
+      "kind": "check_runs",
+      "id": 150562697026,
+      "edited_after_window": false
+    }
+  ]
+}

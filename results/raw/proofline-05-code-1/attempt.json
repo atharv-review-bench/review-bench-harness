@@ -1,0 +1,29 @@
+{
+  "id": "proofline-05-code-1",
+  "reviewer": "proofline",
+  "case": "05",
+  "round": "code",
+  "number": 1,
+  "repo": "atharv-review-bench/run-proofline",
+  "pr": 5,
+  "url": "https://github.com/atharv-review-bench/run-proofline/pull/5",
+  "base": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "head": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+  "trigger": "pull request opened",
+  "started_at": "2026-12-12T08:29:17Z",
+  "window_ends_at": "2026-12-12T08:39:17+00:00",
+  "harness_commit": "1ce100a5b35e6fdc270d58a58562fa2ace73f37c",
+  "plan": "One free month of hosted code review",
+  "model": "GPT 6.2 Sol",
+  "settings": "Defaults, no custom instructions",
+  "state": "completed",
+  "gradable": true,
+  "saved_at": "2026-12-12T08:39:22.896165+00:00",
+  "items": [
+    {
+      "kind": "check_runs",
+      "id": 150562756489,
+      "edited_after_window": false
+    }
+  ]
+}

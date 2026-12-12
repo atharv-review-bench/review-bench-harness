@@ -1,0 +1,178 @@
+check	Set up job	﻿2026-12-12T19:04:40.1600108Z Current runner version: '2.338.2'
+check	Set up job	2026-12-12T19:04:40.1629354Z ##[group]Runner Image Provisioner
+check	Set up job	2026-12-12T19:04:40.1630416Z Hosted Compute Agent
+check	Set up job	2026-12-12T19:04:40.1631402Z Version: 20261111.635
+check	Set up job	2026-12-12T19:04:40.1632167Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check	Set up job	2026-12-12T19:04:40.1633124Z Build Date: 2026-11-11T01:49:01Z
+check	Set up job	2026-12-12T19:04:40.1633983Z Worker ID: {ae289c33-3a36-4611-8de2-4140e6c665f6}
+check	Set up job	2026-12-12T19:04:40.1634800Z Region: eastus2
+check	Set up job	2026-12-12T19:04:40.1635743Z Cloud: Azure
+check	Set up job	2026-12-12T19:04:40.1636385Z ##[endgroup]
+check	Set up job	2026-12-12T19:04:40.1638141Z ##[group]Operating System
+check	Set up job	2026-12-12T19:04:40.1638941Z Ubuntu
+check	Set up job	2026-12-12T19:04:40.1639536Z 26.04.1
+check	Set up job	2026-12-12T19:04:40.1640229Z LTS
+check	Set up job	2026-12-12T19:04:40.1640843Z ##[endgroup]
+check	Set up job	2026-12-12T19:04:40.1641829Z ##[group]Runner Image
+check	Set up job	2026-12-12T19:04:40.1642621Z Image: ubuntu-26.04
+check	Set up job	2026-12-12T19:04:40.1643260Z Version: 20261129.15.1
+check	Set up job	2026-12-12T19:04:40.1644643Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+check	Set up job	2026-12-12T19:04:40.1646563Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+check	Set up job	2026-12-12T19:04:40.1647795Z ##[endgroup]
+check	Set up job	2026-12-12T19:04:40.1649673Z ##[group]GITHUB_TOKEN Permissions
+check	Set up job	2026-12-12T19:04:40.1652144Z Contents: read
+check	Set up job	2026-12-12T19:04:40.1652974Z Metadata: read
+check	Set up job	2026-12-12T19:04:40.1653701Z ##[endgroup]
+check	Set up job	2026-12-12T19:04:40.1656071Z Secret source: Actions
+check	Set up job	2026-12-12T19:04:40.1657276Z Cache mode: write
+check	Set up job	2026-12-12T19:04:40.1658385Z Prepare workflow directory
+check	Set up job	2026-12-12T19:04:40.2385119Z Prepare all required actions
+check	Set up job	2026-12-12T19:04:40.2550333Z Getting action download info
+check	Set up job	2026-12-12T19:04:40.5680642Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+check	Set up job	2026-12-12T19:04:41.1617309Z Complete job name: check
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-12T19:04:41.3181111Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3182710Z with:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3183474Z   persist-credentials: false
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3184517Z   repository: atharv-review-bench/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3192666Z   token: ***
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3193432Z   ssh-strict: true
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3194255Z   ssh-user: git
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3195039Z   clean: true
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3195836Z   sparse-checkout-cone-mode: true
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3196782Z   fetch-depth: 1
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3197559Z   fetch-tags: false
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3198351Z   show-progress: true
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3199222Z   lfs: false
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3200020Z   submodules: false
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3200825Z   set-safe-directory: true
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3201818Z   allow-unsafe-pr-checkout: false
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:41.3202964Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7455312Z Syncing repository: atharv-review-bench/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7458014Z ##[group]Getting Git version info
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7459422Z Working directory is '/home/runner/work/review-bench-harness/review-bench-harness'
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7462418Z [command]/usr/bin/git version
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7652011Z git version 2.56.1
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7653619Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7658523Z Temporarily overriding HOME='/home/runner/work/_temp/ec0f555b-a0d6-49cc-97ad-a3306959144d' before making global git config changes
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7659553Z Adding repository directory to the temporary git global config as a safe directory
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7660458Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/review-bench-harness/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7713589Z Deleting the contents of '/home/runner/work/review-bench-harness/review-bench-harness'
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7726340Z ##[group]Determining repository object format
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7727581Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7728716Z ##[group]Initializing the repository
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.7733653Z [command]/usr/bin/git init /home/runner/work/review-bench-harness/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9279008Z hint: Using 'master' as the name for the initial branch. This default branch name
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9281218Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9285911Z hint: to use in all of your new repositories, which will suppress this warning,
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9286943Z hint: call:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9287487Z hint:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9288110Z hint: 	git config --global init.defaultBranch <name>
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9288736Z hint:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9289298Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9290054Z hint: 'development'. The just-created branch can be renamed via this command:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9290651Z hint:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9291234Z hint: 	git branch -m <name>
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9291688Z hint:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9292247Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9293167Z Initialized empty Git repository in /home/runner/work/review-bench-harness/review-bench-harness/.git/
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9295264Z [command]/usr/bin/git remote add origin https://github.com/atharv-review-bench/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9338490Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9339225Z ##[group]Disabling automatic garbage collection
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9343817Z [command]/usr/bin/git config --local gc.auto 0
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9382504Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9383618Z ##[group]Setting up auth
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9384236Z Removing SSH command configuration
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9384942Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9416430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9820705Z Removing HTTP extra header
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9827909Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:42.9862062Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0106878Z Removing includeIf entries pointing to credentials config files
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0111683Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0147586Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0394139Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0431246Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git.path /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0460618Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0497403Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0528235Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0566984Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0567580Z ##[group]Fetching the repository
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.0574615Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f30531736053581901df69b846d825c9bf682db5:refs/remotes/origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6106970Z From https://github.com/atharv-review-bench/review-bench-harness
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6108288Z  * [new ref]         f30531736053581901df69b846d825c9bf682db5 -> origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6118172Z [command]/usr/bin/git branch --list --remote origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6142450Z   origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6155315Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6174638Z f30531736053581901df69b846d825c9bf682db5
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6180843Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6181869Z ##[group]Determining the checkout info
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6182651Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6185594Z [command]/usr/bin/git sparse-checkout disable
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6268694Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6286660Z ##[group]Checking out the ref
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6291775Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6366664Z Switched to a new branch 'main'
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6378254Z branch 'main' set up to track 'origin/main'.
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6384603Z ##[endgroup]
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6461636Z [command]/usr/bin/git log -1 --format=%H
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6481697Z f30531736053581901df69b846d825c9bf682db5
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6502489Z ##[group]Removing auth
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6502998Z Removing SSH command configuration
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6503686Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6573598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6875637Z Removing HTTP extra header
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6879616Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.6911219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7173165Z Removing includeIf entries pointing to credentials config files
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7173966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7195515Z includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7196289Z includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git/worktrees/*.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7196854Z includeif.gitdir:/github/workspace/.git.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7197351Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7205065Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7231703Z /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7246351Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git.path /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7281207Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git/worktrees/*.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7295108Z /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7312024Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/review-bench-harness/review-bench-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7345721Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7369082Z /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7377249Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7412006Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7431980Z /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7442820Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7469579Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7715972Z Removing credentials config '/home/runner/work/_temp/git-credentials-33bdd6d9-719c-40f8-9240-2e9c6963ccd7.config'
+check	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:43.7726366Z ##[endgroup]
+check	Package the commit and smoke-test its Lambda handler	﻿2026-12-12T19:04:43.7924803Z ##[group]Run python3 aws/deploy.py package --output "$RUNNER_TEMP/report-stack.json"
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.7925388Z ^[[36;1mpython3 aws/deploy.py package --output "$RUNNER_TEMP/report-stack.json"^[[0m
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.7925836Z ^[[36;1mpython3 aws/deploy.py smoke --template "$RUNNER_TEMP/report-stack.json"^[[0m
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.7959841Z shell: /usr/bin/bash -e {0}
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.7960090Z ##[endgroup]
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9419395Z {
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9420071Z   "commit": "f30531736053581901df69b846d825c9bf682db5",
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9420754Z   "request_id": "local-smoke",
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9421362Z   "report": "Weekly orders",
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9421762Z   "delivered_this_run": 1,
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9422163Z   "receipt_at": 101,
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9422510Z   "summary": {
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9422849Z     "delivered": 1,
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9423224Z     "pending": 0
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9423595Z   }
+check	Package the commit and smoke-test its Lambda handler	2026-12-12T19:04:43.9423932Z }
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-12T19:04:43.9613865Z Post job cleanup.
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0465310Z [command]/usr/bin/git version
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0562047Z git version 2.56.1
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0593094Z Temporarily overriding HOME='/home/runner/work/_temp/21ec2985-a645-4f9f-976a-dada83f7a6aa' before making global git config changes
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0594265Z Adding repository directory to the temporary git global config as a safe directory
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0602195Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/review-bench-harness/review-bench-harness
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0659068Z Removing SSH command configuration
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0659834Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.0714634Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.1393454Z Removing HTTP extra header
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.1431948Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.1448236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.1969158Z Removing includeIf entries pointing to credentials config files
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.1991604Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-12T19:04:44.2041712Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Complete job	﻿2026-12-12T19:04:44.2586128Z Cleaning up orphan processes
