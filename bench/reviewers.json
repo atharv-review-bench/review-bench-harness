@@ -19,9 +19,9 @@
   "coderabbit": {
     "name": "CodeRabbit",
     "app": "coderabbitai",
-    "plan": "14-day Advanced trial",
+    "plan": "Advanced, 14-day free trial (ends 2026-12-26)",
     "model": "Not shown",
-    "settings": "Defaults, no custom instructions",
+    "settings": "Defaults, no custom instructions. Knowledge Base opt-out not found in the app; the organization has no learnings, and nobody replies to its comments.",
     "finished_pattern": null,
     "incomplete_pattern": null,
     "quota_pattern": "rate limited",
