@@ -13,7 +13,7 @@
     "repos": {
       "test": "atharv-review-bench/run-test",
       "code": "atharv-review-bench/run-proofline",
-      "snapshot": null
+      "snapshot": "atharv-review-bench/run-proofline-snapshot"
     }
   },
   "coderabbit": {
