@@ -15,5 +15,22 @@
       "code": "atharv-review-bench/run-proofline",
       "snapshot": null
     }
+  },
+  "coderabbit": {
+    "name": "CodeRabbit",
+    "app": "coderabbitai",
+    "plan": "14-day Advanced trial",
+    "model": "Not shown",
+    "settings": "Defaults, no custom instructions",
+    "finished_pattern": null,
+    "incomplete_pattern": null,
+    "quota_pattern": "rate limited",
+    "error_pattern": "review failed|review cancelled|review skipped|review paused|no files to review|too many files",
+    "retry_comment": "@coderabbitai full review",
+    "repos": {
+      "test": "atharv-review-bench/run-test-coderabbit",
+      "code": "atharv-review-bench/run-coderabbit",
+      "snapshot": null
+    }
   }
 }
