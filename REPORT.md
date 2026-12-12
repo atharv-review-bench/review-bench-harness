@@ -128,7 +128,7 @@ One commit was traced from a GitHub PR through CI, a merge, a deploy to my AWS a
 
 ## Proofline's review of this PR
 
-Proofline reviewed this PR twice, and every finding is about the harness. I checked each one against the code and the 60 saved reviews, then decided what to do. Only one changed a reported number, and none changed a case result. Every code change has a test that fails on the old code and passes on the new one (`bench/test_run.py`, `bench/test_tally.py`, 26 tests). Re-judging all 60 saved reviews with the new code gives the same states and items.
+Proofline reviewed this PR three times, and every finding is about the harness. I checked each one against the code and the 60 saved reviews, then decided what to do. Only one changed a reported number, and none changed a case result. Every code change has a test that fails on the old code and passes on the new one (`bench/test_run.py`, `bench/test_tally.py`, `bench/test_blind.py`, 28 tests). Re-judging all 60 saved reviews with the new code gives the same states and items.
 
 **First review (8 findings, on `16a137a`):**
 
@@ -156,6 +156,18 @@ Proofline reviewed this PR twice, and every finding is about the harness. I chec
 | N6 | A retry records the configured repo, not the PR's repo | No: 0 retries, and all repos match | Changed. `retry` refuses if `bench/reviewers.json` now names a different repo from the one the attempt ran in. |
 | N7 | The tally shows graded incomplete reviews as plain results and counts them in the totals | No: 0 incomplete reviews, and the tally is unchanged | Changed. Such cells now read e.g. "caught (incomplete)", and that case is left out of every reviewer's totals for the round, as the rules say. |
 
+**Third review (on `b1b1043`), and where I stopped:** Proofline accepted the decisions above (11 fixed, 4 dismissed, 1 accepted risk) and raised 7 more findings. Each push brings a full new review with new edge cases, so I set a stopping rule: fix what touched our real data, record the rest as known limits, and make no further harness changes.
+
+| # | Proofline's finding | Did it happen in our data? | What I did |
+| --- | --- | --- | --- |
+| H | The text cleaner in `blind.py` deleted anything shaped like `<…>`, including code such as `x < 20 … >` | Yes, in 1 graded copy | Fixed: only real HTML tags are removed (`bench/test_blind.py`). Rebuilding all 55 copies changed only `R-3bf6a8` (Qodo, case 03), whose diagram line "Tail jobs < 20 skipped" had been cut. It repeats the finding that review was already credited for, so it was added as a duplicate (Qodo's duplicates go from 8 to 9). The graded copy is kept in `results/blind/before-cleaner-fix/`. No case result changes. |
+| R1 | Quota, error and incomplete notices in comments are ignored when the tool also has a check | No: 0 comments contain such a notice | Known limit, no change |
+| R2 | After N4, a non-finding comment such as "Reviewing…" makes a failed attempt gradable, so it can't be retried | No: 0 failed attempts | Known limit, no change. The grader would record no case result for it. |
+| R3 | A check run from another PR on the same commit could finish this attempt | No: every attempt has its own repository and head commit | Known limit, no change |
+| R4 | "Edited text is still used" (N2), re-raised | — | Dismissed. It points at the line that now removes edited items. |
+| R5 | "Retry doesn't re-check commits" (finding 6), re-raised | — | Dismissed. It points at `open_case()`. The retry check is in `retry_case()` and tested. |
+| — | Check-only findings left out of copies (N3), re-raised | — | Proofline applied the earlier decline itself. |
+
 ## The limitation that could change the conclusion
 
 **Each pair ran once.** There are no repeats, so we don't know how much a reviewer varies from run to run. The biggest difference between reviewers rests on very few reviews:
@@ -170,7 +182,7 @@ One rerun of those six reviews per reviewer would show whether the gaps hold. A 
 Needs Python 3.10+, a GitHub CLI signed in with `repo` scope, and a GitHub org for the run repos. The harness tests use a fake GitHub:
 
 ```sh
-python3 -m unittest discover bench        # 26 tests
+python3 -m unittest discover bench        # 28 tests
 ```
 
 **Add the next reviewer:**

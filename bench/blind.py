@@ -65,7 +65,8 @@ def clean(text):
     text = re.sub(r"<img[^>]*>", "", text, flags=re.I)
     text = re.sub(r"</?(strong|b)>", "**", text, flags=re.I)
     text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)  # inside table cells, a new line breaks the table
-    text = re.sub(r"<[^>]+>", "", text)
+    # Only real HTML tags: a looser pattern also ate code such as `scheduled_at < ?` up to the next ">".
+    text = re.sub(r"</?[a-zA-Z][a-zA-Z0-9-]*(\s[^<>]*)?/?>", "", text)
     text = re.sub(r"\[([^\]]*)\]\((https?://[^)]*)\)", lambda m: "" if NAMES.search(m[1]) or "view" in m[1].lower() else m[1], text)
     text = re.sub(r"https?://\S+", "", text)
     lines = []

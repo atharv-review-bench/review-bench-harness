@@ -576,6 +576,13 @@
         "label": "correct finding",
         "reason": "Says due jobs are left undelivered and that the loop only handles full batches",
         "judgment_call": false
+      },
+      {
+        "where": "Diagram in the comment on the pull request",
+        "claim": "Tail jobs < 20 skipped",
+        "label": "duplicate",
+        "reason": "Repeats the correct finding that the final partial batch is never delivered. Added after a fix to bench/blind.py: the old cleaner cut this diagram line from the graded copy (old copy kept in results/blind/before-cleaner-fix/)",
+        "judgment_call": false
       }
     ]
   },

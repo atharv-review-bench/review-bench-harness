@@ -41,7 +41,7 @@ Each total counts only the cases that every reviewer completed in that round.
 | Proofline | 4 | 0 | 0 | 3 | 3 | 3 |
 | CodeRabbit | 7 | 5 | 0 | 3 | 1 | 1 |
 | Greptile | 7 | 7 | 0 | 0 | 0 | 0 |
-| Qodo | 9 | 8 | 3 | 4 | 9 | 6 |
+| Qodo | 9 | 9 | 3 | 4 | 9 | 6 |
 | Sourcery | 7 | 1 | 0 | 5 | 7 | 3 |
 
 ## Attempts

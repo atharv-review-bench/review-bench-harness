@@ -25,7 +25,8 @@ Batch queued delivery inserts and updates in groups of 20
 graph TD
   A["deliver_due(queue, now)"] --> B["Select due jobs"] --> C["Slice into batches of 20"]
   C --> D["executemany: receipts"] --> E["executemany: deliveries"]
-  C -.-> F["Tail jobs
+  C -.-> F["Tail jobs < 20 skipped"]
+```
 
 **High-Level Assessment**
 
